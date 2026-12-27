@@ -52,3 +52,11 @@
 - `id`: Hitung gaji bersih bulanan Malaysia secara luring dengan potongan KWSP EPF, PERKESO SOCSO, EIS, dan LHDN PCB (2025–2026).
 - `vi`: Tính lương thực nhận hàng tháng tại Malaysia ngoại tuyến theo mức khấu trừ KWSP EPF, PERKESO SOCSO, EIS và LHDN PCB 2025–2026.
 - `th`: คำนวณเงินเดือนสุทธิรายเดือนของมาเลเซียแบบออฟไลน์ตามอัตรา KWSP EPF, PERKESO SOCSO, EIS และ LHDN PCB ปี 2025–2026
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T12:46:14.950Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/my-epf-pcb（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/my-epf-pcb/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs my-epf-pcb --sync --queue` 投遞至 `webApps` 待合批收錄。
