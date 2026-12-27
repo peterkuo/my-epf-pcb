@@ -1,41 +1,54 @@
 # my-epf-pcb 接手紀錄
 
-## 施工前查核與適用條件
+## 基本資訊與發布狀態
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- **Slug / 專案名稱**：`my-epf-pcb`
+- **顯示名稱**：MY EPF & PCB Net Salary（中文：馬來西亞 EPF 與 PCB 薪資實領）
+- **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，`data-region="MY"`（Malaysia）
+- **目前版本**：`v001 · Beta`（`version.js`: `v001`）
+- **支援語系**：雙語 `[ms, en]`（首選不支援自動回退 `en`；`#language` 依 R127 收進「？」頂端；摘除 `Beta` 轉正前須補齊全 18 語 UI）
+- **獨立評審團 2.1 最終分數**：**93 / 100**（第 2 輪複驗，零 P0、零 P1；R105 / R110 / R099 / R053 / R127 / R130 / R170 全數 Pass）
+- **GH 發布狀態**：已完成乾淨本機 `git commit` 與 Local `catalog.mjs` 登記，**待 GH 發布員統一建倉、推送、啟用 Pages 與投遞 `directory-queue`**。
 
-## 預覽編號
+## 法規常數與維護追蹤（R130）
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- `calc.js` 導出 `LAW_META`：
+  - `region: 'MY'`
+  - `taxYear: '2025-2026'`
+  - `effectiveFrom: '2025-01-01'`
+  - `reviewDue: '2027-01-01'`
+  - `authority: 'KWSP (EPF), PERKESO (SOCSO/EIS) & LHDN (HASiL)'`
+  - `officialUrl: 'https://www.hasil.gov.my/'`
+- 若系統日期跨過 `reviewDue`（UTC 比對），`#lawReviewBanner` 自動顯示低調黃色警示條提醒以最新官方公告為準，仍保持開放試算。
 
-## 歷史版本
+## 硬防線與雙端實測紀錄
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `node tools/icons.mjs`：已產出幾何薪資條 SVG/PNG 圖示（180 / 192 / 512）。
+- `node tools/prepare-preview.mjs`：產出 `v001` 與同步 `offline.html`。
+- `node --test tools/verify.mjs`：**20/20 Pass**（含 `[ms, en]` 回退、`LAW_META` / `isLawReviewDue`、EPF RM 5,000 13%/12% 門檻、SOCSO/EIS RM 6,000 上限、PCB 階梯稅率與 RM 35,000 回扣、Target Net → Gross 反向精算、整數 sen 零尾差守恆、18 語 `directory-names.json`、離線精確白名單、SW 快取隔離、無孤兒控件）。
+- `node ../webapp-kit/tools/stability-lint.mjs . --strict`：**0 error(s), 0 warn(s)**。
+- `node ../webapp-kit/tools/stability-smoke.mjs .`：**8/8 gates Pass**（無頭 Edge 隔離情境、`Browser.setDownloadBehavior: deny`）。
+- **雙端截圖實測**：
+  - 桌機 `1280×800`：雙欄一屏、`shRatio = 1.12`（`≤ 1.25`）、零內層捲動條、零水平溢位。
+  - 手機 `390×844`：`<header>` 高度 `44px`（`≤ 56px`）、輸入頁 `shRatio = 1.00`、薪資單頁 `shRatio = 1.55`（`≤ 1.6`）、即時摘要條與主操作皆落在首屏拇指區。
 
-## 正式站瀏覽統計
+## 公開清單 18 語系一句話自然簡介草稿（R040）
 
-- 使用 taione 的 GoatCounter，限定正式站 /my-epf-pcb/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 my-epf-pcb 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- `en`: Estimate Malaysia monthly take-home pay with 2025–2026 KWSP EPF, PERKESO SOCSO, EIS, and LHDN PCB deductions offline.
+- `zh-TW`: 離線試算馬來西亞 2025–2026 年 KWSP EPF 公積金、PERKESO 社險、就業保險與 LHDN PCB 預扣稅後月領實薪（適用馬來西亞）。
+- `zh-CN`: 离线试算马来西亚 2025–2026 年 KWSP EPF 公积金、PERKESO 社险、就业保险与 LHDN PCB 预扣税后月领实薪（仅限马来西亚）。
+- `ja`: マレーシアの2025–2026年KWSP EPF・PERKESO SOCSO・EIS・LHDN PCB控除後の手取り月給をオフライン試算。
+- `ko`: 말레이시아 2025–2026년 KWSP EPF, PERKESO SOCSO, EIS 및 LHDN PCB 공제 후 실수령 월급을 오프라인으로 계산합니다.
+- `es`: Calcula sin conexión el salario neto mensual en Malasia con deducciones KWSP EPF, PERKESO SOCSO, EIS y LHDN PCB (2025–2026).
+- `pt`: Calcule offline o salário líquido mensal na Malásia com descontos de KWSP EPF, PERKESO SOCSO, EIS e LHDN PCB (2025–2026).
+- `fr`: Estimez hors ligne le salaire net mensuel en Malaisie avec KWSP EPF, PERKESO SOCSO, EIS et LHDN PCB (taux 2025–2026).
+- `de`: Berechnet offline das monatliche Nettogehalt in Malaysia mit KWSP EPF, PERKESO SOCSO, EIS und LHDN PCB (Sätze 2025–2026).
+- `it`: Calcola offline lo stipendio netto mensile in Malesia con detrazioni KWSP EPF, PERKESO SOCSO, EIS e LHDN PCB (2025–2026).
+- `ru`: Офлайн-расчет чистой месячной зарплаты в Малайзии с вычетами KWSP EPF, PERKESO SOCSO, EIS и LHDN PCB (ставки 2025–2026).
+- `tr`: Malezya için 2025–2026 KWSP EPF, PERKESO SOCSO, EIS ve LHDN PCB kesintileriyle aylık net maaşı çevrimdışı hesaplayın.
+- `ar`: احسب صافي الراتب الشهري في ماليزيا دون اتصال وفق معدلات KWSP EPF وPERKESO SOCSO وEIS وLHDN PCB لعام 2025–2026.
+- `hi`: मलेशिया के 2025–2026 KWSP EPF, PERKESO SOCSO, EIS और LHDN PCB कटौती के बाद मासिक शुद्ध वेतन की ऑफ़लाइन गणना करें।
+- `bn`: মালয়েশিয়ার ২০২৫–২০২৬ KWSP EPF, PERKESO SOCSO, EIS এবং LHDN PCB কর্তনের পর মাসিক নিট বেতন অফলাইনে হিসাব করুন।
+- `id`: Hitung gaji bersih bulanan Malaysia secara luring dengan potongan KWSP EPF, PERKESO SOCSO, EIS, dan LHDN PCB (2025–2026).
+- `vi`: Tính lương thực nhận hàng tháng tại Malaysia ngoại tuyến theo mức khấu trừ KWSP EPF, PERKESO SOCSO, EIS và LHDN PCB 2025–2026.
+- `th`: คำนวณเงินเดือนสุทธิรายเดือนของมาเลเซียแบบออฟไลน์ตามอัตรา KWSP EPF, PERKESO SOCSO, EIS และ LHDN PCB ปี 2025–2026

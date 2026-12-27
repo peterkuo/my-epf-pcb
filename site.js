@@ -1,8 +1,8 @@
 'use strict';
 
-// Adapt this guard when replacing the counter. Preserve any work in progress.
+// State is persisted to localStorage on every edit, so reloading after an explicit update click is safe.
 function canApplyUpdate() {
-  return count === 0;
+  return true;
 }
 
 const fromWebApps = (typeof window !== 'undefined' && window.__fromWebApps === true) ||

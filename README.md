@@ -1,6 +1,16 @@
-# my-epf-pcb
+# MY EPF & PCB Net Salary
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+Offline Malaysia monthly net salary, statutory deduction, and employer cost calculator covering **KWSP EPF**, **PERKESO SOCSO**, **EIS (SIP)**, and **LHDN PCB / MTD** (2025–2026 rates). Supports **Gross → Net** and **Target Net → Gross** calculation in Bahasa Melayu (`ms`) and English (`en`), with printable A4 payslip breakdown.
+
+> **Beta · Malaysia (`MY`) Region-Specific Tool** — Calculations run 100% locally on your device for reference estimation only and do not constitute official tax, legal, or payroll advice.
+
+## Features
+
+- **KWSP EPF (Third Schedule)**: Bracketed RM 20 / RM 100 steps rounded up to the next Ringgit; 11% employee / 13% employer (≤ RM 5,000) or 12% employer (> RM 5,000) for Citizens/PR under 60, plus 60+ (0% / 4%) and Foreign Worker (2% / 2%) modes.
+- **PERKESO SOCSO & EIS (RM 6,000 Ceiling)**: Act 4 Cat 1 & Cat 2 brackets and Act 800 0.2% EIS capped at RM 6,000/month.
+- **LHDN PCB / MTD (YA 2025–2026)**: Progressive 0%–30% tax brackets, Cat 1/2/3 marital categories, child relief, EPF (RM 4,000/yr) & SOCSO/EIS (RM 350/yr) caps, RM 35,000 rebate, Zakat rebate, TP1 extra reliefs, and non-resident 30% flat tax option.
+- **Target Net → Gross Solver**: Binary-search solver in integer sen to estimate the required gross salary for a target monthly take-home pay.
+- **Printable A4 Slip & Zero-Upload Privacy**: Clean A4 payslip print stylesheet (`@media print`), copyable summary, and zero network data transmission.
 
 ## Page views
 
@@ -8,35 +18,19 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
 
 ## Updates and offline use
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. Both modes work completely offline after caching.
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
+With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML** to save a self-contained single-file HTML copy.
 
 ## Development
 
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
+Use Node.js 22.15+ or 24+ and Git. Run from the project root:
 
 ```sh
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
 node tools/preview.mjs
 ```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
 
 ## Author and license
 

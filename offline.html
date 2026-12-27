@@ -1,107 +1,1018 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="MY">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="my-epf-pcb — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Malaysia EPF (KWSP), PERKESO SOCSO, EIS &amp; LHDN PCB monthly net salary and employer cost offline calculator (2025–2026 rates).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="my-epf-pcb">
-  <meta property="og:description" content="my-epf-pcb — a simple offline counter for phones, tablets and desktops.">
-  <title>my-epf-pcb</title>
+  <meta property="og:title" content="MY EPF &amp; PCB Net Salary">
+  <meta property="og:description" content="Calculate Malaysia KWSP EPF, PERKESO SOCSO, EIS, and LHDN PCB monthly deductions and net take-home pay offline.">
+  <title>MY EPF &amp; PCB Net Salary</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
-[hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #243028;
+  --ink-muted: #556359;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --epf: #4c7c66;
+  --socso: #b98a3b;
+  --pcb: #a34d3e;
+  --warn: #855612;
+  --warn-bg: #fbf1dc;
+  --warn-line: #e4cb96;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --line: #dad8cd;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 24px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
 @supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
+  :root { --top-gap: clamp(20px, 3svh, 36px); }
 }
 @media (max-width: 600px) {
-  :root { --top-gap: 12px }
+  :root { --top-gap: 12px; }
 }
 @media (max-height: 500px) {
-  :root { --top-gap: 28px }
+  :root { --top-gap: 20px; }
 }
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+* { box-sizing: border-box; }
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 70rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  user-select: text;
+  -webkit-user-select: text;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.ico {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+
+.mobile-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #c9dcd1;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mobile-summary-cta {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 960px) {
+  .tabs, .mobile-summary-bar { display: none; }
+  .workspace {
+    grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-content: start;
+  }
+  #panelInput {
+    position: sticky;
+    top: 14px;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  min-width: 0;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.seg-btn {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  min-height: 46px;
+  gap: 8px;
+}
+
+.input-box:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.prefix {
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.input-box input {
+  width: 0;
+  flex: 1 1 0%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+select {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border-color: var(--line);
+  font-size: 0.94rem;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  flex: 1 1 auto;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-alt);
+  border-radius: 10px;
+}
+
+.adv-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  background: var(--bg);
+}
+
+.adv-box summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-grid button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.btn-ghost-danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--danger);
+}
+
+.hero-card {
+  gap: 8px;
+}
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-metric output {
+  display: block;
+  font-size: clamp(1.9rem, 4.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.split-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-top: 2px;
+}
+
+.seg-net { background: var(--accent); transition: width 0.2s ease; }
+.seg-epf { background: var(--epf); transition: width 0.2s ease; }
+.seg-socso { background: var(--socso); transition: width 0.2s ease; }
+.seg-pcb { background: var(--pcb); transition: width 0.2s ease; }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.bar-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-net { background: var(--accent); }
+.dot-epf { background: var(--epf); }
+.dot-socso { background: var(--socso); }
+.dot-pcb { background: var(--pcb); }
+
+.slip-card {
+  padding: 14px 16px;
+}
+
+.print-head {
+  display: none;
+}
+
+.slip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.slip-table th,
+.slip-table td {
+  padding: 3.5px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.slip-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+.slip-table .num-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.slip-table .muted-cell {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.row-strong td { font-weight: 700; }
+
+.row-net td {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-top: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.sec-row th {
+  padding-top: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.row-total td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink-muted);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  padding: 0 4px;
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d; }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+dialog h2 { margin: 0; font-size: 1.15rem; }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 0.96rem; }
+dialog p { margin: 0.25rem 0; font-size: 0.9rem; line-height: 1.5; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.85rem;
+}
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; }
+
+#share { display: block; width: 100%; margin-top: 0.75rem; background: var(--line); }
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; }
+
+.help-section { margin-top: 0.8rem; }
+
+footer { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 0.9rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; margin-top: 0.75rem; padding: 8px 12px; border-radius: 10px; background: var(--line); }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; background: var(--line); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 25rem);
+  box-shadow: 0 6px 20px #00000033;
+  align-items: center;
+  gap: 10px;
+}
+#toast:popover-open, #toast.show { display: flex; }
+#undoBtn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    gap: 8px;
+  }
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .title-row strong {
+    font-size: 0.98rem;
+  }
+  .ver-wrap {
+    font-size: 0.74rem;
+    line-height: 1.2;
+  }
+  .card {
+    padding: 13px;
+    gap: 11px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body {
+    background: #fff;
+    color: #000;
+    padding: 0;
+    display: block;
+  }
+  main { width: 100%; max-width: none; gap: 10px; }
+  .topbar, .tabs, .mobile-summary-bar, #panelInput, .review-banner, #toast, dialog {
+    display: none !important;
+  }
+  .workspace { display: block; }
+  #panelPayslip {
+    display: block !important;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .hero-card {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 12px;
+  }
+  .slip-card {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #222;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  .print-head span { font-size: 0.8rem; color: #444; }
+  .disclaimer { margin-top: 8px; font-size: 0.76rem; color: #333; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">my-epf-pcb</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">MY EPF &amp; PCB Net Salary</strong>
+          <span class="region-badge" data-text="regionBadge">MY Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Statutory Guide" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <circle cx="12" cy="17" r="0.8"/>
+      </svg>
+      <span data-text="lawReviewWarning"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabInput" type="button" role="tab" aria-selected="true" aria-controls="panelInput" data-text="tabInput">Salary &amp; Profile</button>
+      <button id="tabPayslip" type="button" role="tab" aria-selected="false" aria-controls="panelPayslip" data-text="tabPayslip">Net Pay &amp; Slip</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInput" class="panel is-active" aria-labelledby="tabInput">
+        <button id="mobileSummaryBar" type="button" class="mobile-summary-bar">
+          <span id="mobileSummaryText" class="num">Net Pay: RM 4,707.55 (85.6%)</span>
+          <span class="mobile-summary-cta" data-text="mobileStripCta">Slip →</span>
+        </button>
+        <div class="card controls-card">
+          <div class="field-group">
+            <span class="label" data-text="dirLabel">Calculation direction</span>
+            <div class="seg-row" role="group" aria-label="Calculation direction">
+              <button id="dirGrossBtn" type="button" class="seg-btn" aria-pressed="true" data-text="dirGrossToNet">Gross → Net</button>
+              <button id="dirNetBtn" type="button" class="seg-btn" aria-pressed="false" data-text="dirNetToGross">Target Net → Gross</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label id="salaryLabel" for="salaryInput" class="label" data-text="salaryGrossLabel">Monthly gross salary (RM)</label>
+            <div class="input-box">
+              <span class="prefix" dir="ltr">RM</span>
+              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="50" size="1" value="5500" dir="ltr">
+            </div>
+            <div class="preset-row" role="group" aria-label="Quick salary presets">
+              <button type="button" class="preset-btn" data-preset="3000" dir="ltr">3,000</button>
+              <button type="button" class="preset-btn" data-preset="5000" dir="ltr">5,000</button>
+              <button type="button" class="preset-btn" data-preset="6000" dir="ltr">6,000</button>
+              <button type="button" class="preset-btn" data-preset="8000" dir="ltr">8,000</button>
+              <button type="button" class="preset-btn" data-preset="12000" dir="ltr">12,000</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="profileSelect" class="label" data-text="profileLabel">Employee category (KWSP / PERKESO)</label>
+            <select id="profileSelect">
+              <option value="citizen_u60" data-text="profileCitizenU60">Malaysian / PR (&lt; 60 yrs)</option>
+              <option value="citizen_60plus" data-text="profileCitizen60Plus">Malaysian / PR (≥ 60 yrs)</option>
+              <option value="foreign" data-text="profileForeign">Non-Citizen (Foreign Worker)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="pcbCatSelect" class="label" data-text="pcbCatLabel">LHDN PCB marital category</label>
+            <select id="pcbCatSelect">
+              <option value="cat1" data-text="pcbCat1">Cat 1 · Single</option>
+              <option value="cat2" data-text="pcbCat2">Cat 2 · Married (Spouse not working)</option>
+              <option value="cat3" data-text="pcbCat3">Cat 3 · Married (Spouse working)</option>
+            </select>
+          </div>
+
+          <details id="advancedBox" class="adv-box">
+            <summary data-text="advSummary">Tax reliefs &amp; residency exceptions (optional)</summary>
+            <div class="adv-grid">
+              <div class="field-group">
+                <label for="childrenInput" class="label" data-text="childrenLabel">Children (RM 2,000 relief each)</label>
+                <div class="input-box">
+                  <input id="childrenInput" type="number" inputmode="numeric" min="0" max="10" step="1" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="tp1Input" class="label" data-text="tp1Label">Extra annual TP1 reliefs (RM/yr)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="100" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="zakatInput" class="label" data-text="zakatLabel">Monthly Zakat / Fitrah (RM/mo)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="10" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="residencySelect" class="label" data-text="residencyLabel">Tax residency status</label>
+                <select id="residencySelect">
+                  <option value="resident" data-text="resResident">Resident (≥ 182 days · Progressive)</option>
+                  <option value="nonresident" data-text="resNonResident">Non-Resident (30% flat tax)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-grid">
+            <button id="sampleBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h7"/>
+                <path d="M17 14l2 2 3-4"/>
+              </svg>
+              <span data-text="loadSample">Sample · 5.5k</span>
+            </button>
+            <button id="resetBtn" type="button" class="btn-ghost-danger">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-text="reset">Reset</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copySummary">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6"/>
+                <rect x="3" y="9" width="18" height="8" rx="2"/>
+                <path d="M6 14h12v7H6z"/>
+              </svg>
+              <span data-text="printSlip">Print A4 slip</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelPayslip" class="panel" aria-labelledby="tabPayslip">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabel" class="label" data-text="heroNetLabel">Estimated Monthly Net Pay</span>
+            <span id="takeHomePill" class="status-pill num" dir="ltr">85.6% take-home</span>
+          </div>
+          <div class="hero-metric">
+            <output id="heroOutput" class="num" dir="ltr">RM 4,707.55</output>
+          </div>
+          <p id="heroSub" class="hero-sub num" dir="ltr"></p>
+
+          <div class="split-bar" aria-hidden="true">
+            <div id="barNet" class="seg-net"></div>
+            <div id="barEpf" class="seg-epf"></div>
+            <div id="barSocso" class="seg-socso"></div>
+            <div id="barPcb" class="seg-pcb"></div>
+          </div>
+          <div class="bar-legend num">
+            <span><i class="dot dot-net"></i><span data-text="barNet">Net Pay</span></span>
+            <span><i class="dot dot-epf"></i><span data-text="barEpf">EPF</span></span>
+            <span><i class="dot dot-socso"></i><span data-text="barSocsoEis">SOCSO/EIS</span></span>
+            <span><i class="dot dot-pcb"></i><span data-text="barPcb">PCB Tax</span></span>
+          </div>
+        </div>
+
+        <article id="payslipSheet" class="card slip-card" aria-label="Payslip breakdown">
+          <div class="print-head">
+            <strong data-text="slipHeading">MONTHLY PAYROLL &amp; STATUTORY ESTIMATE</strong>
+            <span data-text="slipSub">Malaysia 2025–2026 · KWSP / PERKESO / LHDN</span>
+          </div>
+
+          <table class="slip-table">
+            <thead>
+              <tr>
+                <th data-text="colItem">Component</th>
+                <th data-text="colRate">Basis / Rate</th>
+                <th class="num-col" data-text="colAmount">Monthly (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-strong">
+                <td data-text="rowGross">Gross Salary</td>
+                <td id="rateGross" class="muted-cell">100%</td>
+                <td id="valGross" class="num-col num" dir="ltr">5,500.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEe">EPF (KWSP) · Employee</td>
+                <td id="rateEpfEe" class="muted-cell">11%</td>
+                <td id="valEpfEe" class="num-col num" dir="ltr">−605.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEe">SOCSO (PERKESO) · Employee</td>
+                <td id="rateSocsoEe" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEe" class="num-col num" dir="ltr">−27.25</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEe">EIS (SIP) · Employee</td>
+                <td id="rateEisEe" class="muted-cell">0.2%</td>
+                <td id="valEisEe" class="num-col num" dir="ltr">−10.90</td>
+              </tr>
+              <tr>
+                <td data-text="rowPcb">PCB / MTD Income Tax (LHDN)</td>
+                <td id="ratePcb" class="muted-cell">YA 2025–2026</td>
+                <td id="valPcb" class="num-col num" dir="ltr">−149.30</td>
+              </tr>
+              <tr class="row-net">
+                <td data-text="rowNet">Net Take-Home Pay</td>
+                <td id="rateNet" class="muted-cell">85.6%</td>
+                <td id="valNet" class="num-col num" dir="ltr">4,707.55</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secEmployer">Employer Statutory Contributions</th>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEr">EPF (KWSP) · Employer</td>
+                <td id="rateEpfEr" class="muted-cell">12%</td>
+                <td id="valEpfEr" class="num-col num" dir="ltr">660.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEr">SOCSO (PERKESO) · Employer</td>
+                <td id="rateSocsoEr" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEr" class="num-col num" dir="ltr">95.40</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEr">EIS (SIP) · Employer</td>
+                <td id="rateEisEr" class="muted-cell">0.2%</td>
+                <td id="valEisEr" class="num-col num" dir="ltr">10.90</td>
+              </tr>
+              <tr class="row-total">
+                <td data-text="rowEmployerCost">Total Employer Cost</td>
+                <td id="rateEmployerCost" class="muted-cell"></td>
+                <td id="valEmployerCost" class="num-col num" dir="ltr">6,266.30</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secAnnual">Annualized PCB Tax Basis (YA 2025–2026)</th>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualGross">Annualized gross</td>
+                <td class="muted-cell">× 12</td>
+                <td id="valAnnualGross" class="num-col num" dir="ltr">66,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualReliefs">Total tax reliefs</td>
+                <td class="muted-cell"></td>
+                <td id="valAnnualReliefs" class="num-col num" dir="ltr">13,350.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowChargeable">Chargeable income</td>
+                <td class="muted-cell"></td>
+                <td id="valChargeable" class="num-col num" dir="ltr">52,650.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowMarginal">Marginal / Effective rate</td>
+                <td class="muted-cell"></td>
+                <td id="valMarginal" class="num-col num" dir="ltr">11% / 2.71%</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <p id="disclaimerBox" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+      <h2 id="guide" data-text="help">Help &amp; Statutory Guide</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
     <div class="lang-row">
@@ -109,6 +1020,19 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Malaysia 2025–2026 Statutory Rules</h3>
+      <p data-text="rulesEpfNote"></p>
+      <p data-text="rulesSocsoNote"></p>
+      <p data-text="rulesPcbNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -139,16 +1063,113 @@ SOFTWARE.</pre></details>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undo" hidden>Undo</button>
+  </div>
 <script>
 const RELEASE = 'v001';
 </script>
 <script>
 'use strict';
 
+// (A)-class Malaysia-specific app (Beta): UI supports Bahasa Melayu (ms) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
 const messages = {
   "en": {
     "name": "English",
+    "appTitle": "MY EPF & PCB Net Salary",
+    "regionBadge": "MY Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Statutory Guide",
+    "close": "Close",
+    "lawReviewWarning": "Statutory review date (2027-01-01) has passed. Verify latest KWSP, PERKESO & LHDN announcements; calculations remain open for reference.",
+    "tabInput": "Salary & Profile",
+    "tabPayslip": "Net Pay & Slip",
+    "heroNetLabel": "Estimated Monthly Net Pay",
+    "heroGrossLabel": "Required Gross Salary",
+    "heroTargetSub": "Target net {target} → actual net {actual}",
+    "heroEmployerSub": "Employer cost: {cost}/mo · Deductions: {ded}/mo",
+    "takeHomePill": "{pct}% take-home",
+    "barNet": "Net Pay",
+    "barEpf": "EPF",
+    "barSocsoEis": "SOCSO/EIS",
+    "barPcb": "PCB Tax",
+    "dirLabel": "Calculation direction",
+    "dirGrossToNet": "Gross → Net",
+    "dirNetToGross": "Target Net → Gross",
+    "salaryGrossLabel": "Monthly gross salary (RM)",
+    "salaryTargetLabel": "Target monthly net pay (RM)",
+    "profileLabel": "Employee category (KWSP / PERKESO)",
+    "profileCitizenU60": "Malaysian / PR (< 60 yrs)",
+    "profileCitizen60Plus": "Malaysian / PR (≥ 60 yrs)",
+    "profileForeign": "Non-Citizen (Foreign Worker)",
+    "pcbCatLabel": "LHDN PCB marital category",
+    "pcbCat1": "Cat 1 · Single",
+    "pcbCat2": "Cat 2 · Married (Spouse not working)",
+    "pcbCat3": "Cat 3 · Married (Spouse working)",
+    "advSummary": "Tax reliefs & residency exceptions (optional)",
+    "childrenLabel": "Children (RM 2,000 relief each)",
+    "tp1Label": "Extra annual TP1 reliefs (RM/yr)",
+    "zakatLabel": "Monthly Zakat / Fitrah (RM/mo)",
+    "residencyLabel": "Tax residency status",
+    "resResident": "Resident (≥ 182 days · Progressive)",
+    "resNonResident": "Non-Resident (30% flat tax)",
+    "loadSample": "Sample · 5.5k",
+    "mobileStripNet": "Net Pay: {val} ({pct}%)",
+    "mobileStripGross": "Gross Needed: {val} ({pct}%)",
+    "mobileStripCta": "Slip →",
+    "reset": "Reset",
+    "copySummary": "Copy summary",
+    "printSlip": "Print A4 slip",
+    "slipHeading": "MONTHLY PAYROLL & STATUTORY ESTIMATE",
+    "slipSub": "Malaysia 2025–2026 · KWSP / PERKESO / LHDN",
+    "colItem": "Component",
+    "colRate": "Basis / Rate",
+    "colAmount": "Monthly (RM)",
+    "rowGross": "Gross Salary",
+    "rowEpfEe": "EPF (KWSP) · Employee",
+    "rowSocsoEe": "SOCSO (PERKESO) · Employee",
+    "rowEisEe": "EIS (SIP) · Employee",
+    "rowPcb": "PCB / MTD Income Tax (LHDN)",
+    "rowNet": "Net Take-Home Pay",
+    "secEmployer": "Employer Statutory Contributions",
+    "rowEpfEr": "EPF (KWSP) · Employer",
+    "rowSocsoEr": "SOCSO (PERKESO) · Employer",
+    "rowEisEr": "EIS (SIP) · Employer",
+    "rowEmployerCost": "Total Employer Cost",
+    "secAnnual": "Annualized PCB Tax Basis (YA 2025–2026)",
+    "rowAnnualGross": "Annualized gross",
+    "rowAnnualReliefs": "Total tax reliefs",
+    "rowChargeable": "Chargeable income",
+    "rowMarginal": "Marginal / Effective rate",
+    "rateEpfCliff": "{pct}% (≤ RM 5k: 13% ER, > RM 5k: 12% ER)",
+    "rateEpfFlat": "{pct}% statutory rate",
+    "rateSocsoCat1": "Cat 1 table (capped RM 6,000)",
+    "rateSocsoCat2": "Cat 2 injury only (capped RM 6,000)",
+    "rateEisOn": "0.2% (capped RM 6,000)",
+    "rateEisOff": "Exempt (≥ 60 / Non-citizen)",
+    "ratePcbRes": "YA 2025–2026 progressive (< RM 10 = RM 0)",
+    "ratePcbNonRes": "30% flat (Non-resident)",
+    "copied": "Payroll summary copied.",
+    "copyFallback": "Copy failed. Please select text from the slip.",
+    "resetDone": "Cleared to RM 0.00.",
+    "sampleLoaded": "Loaded RM 5,500.00 sample.",
+    "undo": "Undo",
+    "disclaimerShort": "Local estimate only (Malaysia 2025–2026 statutory rates: KWSP, PERKESO & LHDN). Not official tax, legal, or payroll advice.",
+    "rulesHeading": "Malaysia 2025–2026 Statutory Rules",
+    "rulesEpfNote": "KWSP EPF follows the Third Schedule (RM 20 steps up to RM 5,000, RM 100 steps to RM 20,000, rounded up to the next Ringgit). Citizen/PR < 60: 11% employee; employer is 13% for wages ≤ RM 5,000 and 12% above RM 5,000. Aged ≥ 60: 0% employee / 4% employer. Foreign worker: 2% employee / 2% employer.",
+    "rulesSocsoNote": "PERKESO SOCSO (Act 4) & EIS (Act 800) apply up to the RM 6,000 monthly wage ceiling (max Cat 1 SOCSO RM 29.75 EE / RM 104.15 ER; EIS RM 11.90 EE / RM 11.90 ER). Employees ≥ 60 and non-citizens contribute under Employment Injury only for SOCSO and are exempt from EIS.",
+    "rulesPcbNote": "LHDN PCB (MTD) uses YA 2025–2026 resident brackets (0%–30%), RM 9,000 individual relief, RM 4,000 spouse relief (Cat 2), RM 2,000/child, EPF relief capped at RM 4,000/yr, SOCSO+EIS relief capped at RM 350/yr, RM 400/RM 800 rebate for chargeable income ≤ RM 35,000, 1-to-1 Zakat rebate, and RM 10 minimum deduction.",
+    "regionHeading": "Applicable Region & Disclaimer",
+    "regionNotice": "Built specifically for Malaysia (MY) payroll estimation. Runs 100% locally in your browser with zero data upload. Results are for reference only and do not constitute official tax, legal, or payroll advice. Verify official submissions via KWSP i-Akaun, PERKESO ASSIST, and LHDN e-PCB Plus.",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
     "pastTitle": "Version history",
     "pastCurrent": "Current version",
     "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
@@ -158,10 +1179,6 @@ const messages = {
     "pastLoading": "Loading…",
     "pastEmpty": "No earlier versions available.",
     "pastUnavailable": "Connect to the internet and reopen version history to retry.",
-    "language": "Language",
-    "auto": "Automatic",
-    "help": "Help",
-    "close": "Close",
     "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
     "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
     "download": "Download offline HTML",
@@ -171,641 +1188,137 @@ const messages = {
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     "feedback": "Report issue / suggestion / wish",
-    "moreApps": "More apps by TaiOne ↗",
-    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
-    "share": "Share",
-    "shareCopied": "Link copied.",
-    "shareFailed": "Unable to share or copy the link.",
-    "clear": "Clear",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "MY EPF & PCB Net Salary (2025–2026)\nGross Salary: RM {gross}\nEPF (EE): −RM {epfEe}\nSOCSO (EE): −RM {socsoEe}\nEIS (EE): −RM {eisEe}\nPCB Tax: −RM {pcb}\nNet Take-Home: RM {net} ({pct}%)\nEmployer Cost: RM {cost} (EPF RM {epfEr} + SOCSO RM {socsoEr} + EIS RM {eisEr})"
   },
-  "zh-TW": {
-    "name": "繁體中文",
-    "pastTitle": "歷史版本",
-    "pastCurrent": "目前版本",
-    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
-    "openPast": "開啟",
-    "savePast": "下載",
-    "pastAll": "顯示全部版本",
-    "pastLoading": "載入中…",
-    "pastEmpty": "目前沒有可用的舊版。",
-    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
-    "language": "語言",
-    "auto": "自動偵測",
-    "help": "使用說明",
-    "close": "關閉",
-    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
-    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
-    "download": "下載離線版 HTML",
-    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
-    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
-    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
-    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
-    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
-    "feedback": "回報問題／建議／敲碗",
-    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "share": "分享",
-    "shareCopied": "已複製連結。",
-    "shareFailed": "無法分享或複製連結。",
-    "clear": "清除",
-    "checkUpdate": "檢查更新並安裝",
-    "checking": "檢查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
-  },
-  "zh-CN": {
-    "name": "简体中文",
-    "pastTitle": "历史版本",
-    "pastCurrent": "当前版本",
-    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
-    "openPast": "打开",
-    "savePast": "下载",
-    "pastAll": "显示全部版本",
-    "pastLoading": "正在加载…",
-    "pastEmpty": "暂无可用的旧版。",
-    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
-    "language": "语言",
-    "auto": "自动检测",
-    "help": "使用说明",
-    "close": "关闭",
-    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
-    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
-    "download": "下载离线版 HTML",
-    "browserUpdates": "浏览器每次打开时自动检查并更新。",
-    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
-    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
-    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
-    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
-    "feedback": "反馈问题／建议／许愿",
-    "moreApps": "查看 TaiOne 的其他应用 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "share": "分享",
-    "shareCopied": "已复制链接。",
-    "shareFailed": "无法分享或复制链接。",
-    "clear": "清除",
-    "checkUpdate": "检查更新并安装",
-    "checking": "检查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
-  },
-  "ja": {
-    "name": "日本語",
-    "pastTitle": "バージョン履歴",
-    "pastCurrent": "現在のバージョン",
-    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
-    "openPast": "開く",
-    "savePast": "ダウンロード",
-    "pastAll": "すべてのバージョンを表示",
-    "pastLoading": "読み込み中…",
-    "pastEmpty": "利用できる旧版はありません。",
-    "pastUnavailable": "接続を確認して履歴を開き直してください。",
-    "language": "言語",
-    "auto": "自動",
-    "help": "使い方",
-    "close": "閉じる",
-    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
-    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
-    "download": "オフライン版 HTML を保存",
-    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
-    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
-    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
-    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
-    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
-    "feedback": "不具合報告・ご提案・リクエスト",
-    "moreApps": "TaiOne の他のアプリを見る ↗",
-    "moreAppsAria": "TaiOne の他のアプリを見る（新しいタブで開きます）",
-    "share": "共有",
-    "shareCopied": "リンクをコピーしました。",
-    "shareFailed": "リンクを共有またはコピーできませんでした。",
-    "clear": "クリア",
-    "checkUpdate": "更新を確認してインストール",
-    "checking": "確認中…",
-    "latest": "最新のバージョンです。",
-    "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
-  },
-  "ko": {
-    "name": "한국어",
-    "pastTitle": "버전 기록",
-    "pastCurrent": "현재 버전",
-    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
-    "openPast": "열기",
-    "savePast": "다운로드",
-    "pastAll": "모든 버전 표시",
-    "pastLoading": "불러오는 중…",
-    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
-    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
-    "language": "언어",
-    "auto": "자동",
-    "help": "도움말",
-    "close": "닫기",
-    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
-    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
-    "download": "오프라인 HTML 다운로드",
-    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
-    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
-    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
-    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
-    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
-    "feedback": "문제 신고 / 제안 / 새 앱 요청",
-    "moreApps": "TaiOne의 다른 앱 보기 ↗",
-    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "share": "공유",
-    "shareCopied": "링크를 복사했습니다.",
-    "shareFailed": "링크를 공유하거나 복사할 수 없습니다.",
-    "clear": "초기화",
-    "checkUpdate": "업데이트 확인 및 설치",
-    "checking": "확인 중…",
-    "latest": "최신 버전입니다.",
-    "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
-  },
-  "es": {
-    "name": "Español",
-    "pastTitle": "Historial de versiones",
-    "pastCurrent": "Versión actual",
-    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
-    "openPast": "Abrir",
-    "savePast": "Descargar",
-    "pastAll": "Ver todas las versiones",
-    "pastLoading": "Cargando…",
-    "pastEmpty": "No hay versiones anteriores disponibles.",
-    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ayuda",
-    "close": "Cerrar",
-    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
-    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
-    "download": "Descargar HTML sin conexión",
-    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
-    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
-    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
-    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
-    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
-    "feedback": "Reportar problema / sugerencia / idea",
-    "moreApps": "Más apps de TaiOne ↗",
-    "moreAppsAria": "Más apps de TaiOne (se abre en una nueva pestaña)",
-    "share": "Compartir",
-    "shareCopied": "Enlace copiado.",
-    "shareFailed": "No se pudo compartir ni copiar el enlace.",
-    "clear": "Borrar",
-    "checkUpdate": "Buscar e instalar actualizaciones",
-    "checking": "Buscando…",
-    "latest": "Ya tienes la última versión.",
-    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
-  },
-  "pt": {
-    "name": "Português",
-    "pastTitle": "Histórico de versões",
-    "pastCurrent": "Versão atual",
-    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
-    "openPast": "Abrir",
-    "savePast": "Baixar",
-    "pastAll": "Ver todas as versões",
-    "pastLoading": "Carregando…",
-    "pastEmpty": "Não há versões anteriores disponíveis.",
-    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ajuda",
-    "close": "Fechar",
-    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
-    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
-    "download": "Baixar HTML para uso offline",
-    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
-    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
-    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
-    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
-    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
-    "feedback": "Relatar problema / sugestão / ideia",
-    "moreApps": "Mais apps de TaiOne ↗",
-    "moreAppsAria": "Mais apps de TaiOne (abre em uma nova aba)",
-    "share": "Compartilhar",
-    "shareCopied": "Link copiado.",
-    "shareFailed": "Não foi possível compartilhar ou copiar o link.",
-    "clear": "Limpar",
-    "checkUpdate": "Verificar e instalar atualizações",
-    "checking": "Verificando…",
-    "latest": "Você já tem a versão mais recente.",
-    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
-  },
-  "fr": {
-    "name": "Français",
-    "pastTitle": "Historique des versions",
-    "pastCurrent": "Version actuelle",
-    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
-    "openPast": "Ouvrir",
-    "savePast": "Télécharger",
-    "pastAll": "Voir toutes les versions",
-    "pastLoading": "Chargement…",
-    "pastEmpty": "Aucune version antérieure disponible.",
-    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
-    "language": "Langue",
-    "auto": "Automatique",
-    "help": "Aide",
-    "close": "Fermer",
-    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
-    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
-    "download": "Télécharger le fichier HTML hors ligne",
-    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
-    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
-    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
-    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
-    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
-    "feedback": "Signaler un bug / suggestion / idée",
-    "moreApps": "Plus d’apps de TaiOne ↗",
-    "moreAppsAria": "Plus d’apps de TaiOne (s’ouvre dans un nouvel onglet)",
-    "share": "Partager",
-    "shareCopied": "Lien copié.",
-    "shareFailed": "Impossible de partager ou de copier le lien.",
-    "clear": "Effacer",
-    "checkUpdate": "Rechercher et installer les mises à jour",
-    "checking": "Vérification…",
-    "latest": "La version est à jour.",
-    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
-  },
-  "de": {
-    "name": "Deutsch",
-    "pastTitle": "Versionsverlauf",
-    "pastCurrent": "Aktuelle Version",
-    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
-    "openPast": "Öffnen",
-    "savePast": "Herunterladen",
-    "pastAll": "Alle Versionen anzeigen",
-    "pastLoading": "Wird geladen…",
-    "pastEmpty": "Keine älteren Versionen verfügbar.",
-    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
-    "language": "Sprache",
-    "auto": "Automatisch",
-    "help": "Hilfe",
-    "close": "Schließen",
-    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
-    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
-    "download": "HTML für die Offline-Nutzung laden",
-    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
-    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
-    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
-    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
-    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
-    "feedback": "Problem melden / Vorschlag / Wunsch",
-    "moreApps": "Weitere Apps von TaiOne ↗",
-    "moreAppsAria": "Weitere Apps von TaiOne (öffnet in einem neuen Tab)",
-    "share": "Teilen",
-    "shareCopied": "Link kopiert.",
-    "shareFailed": "Link konnte nicht geteilt oder kopiert werden.",
-    "clear": "Löschen",
-    "checkUpdate": "Updates suchen und installieren",
-    "checking": "Suche läuft…",
-    "latest": "Die Version ist aktuell.",
-    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
-  },
-  "it": {
-    "name": "Italiano",
-    "pastTitle": "Cronologia versioni",
-    "pastCurrent": "Versione attuale",
-    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
-    "openPast": "Apri",
-    "savePast": "Scarica",
-    "pastAll": "Mostra tutte le versioni",
-    "pastLoading": "Caricamento…",
-    "pastEmpty": "Nessuna versione precedente disponibile.",
-    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
-    "language": "Lingua",
-    "auto": "Automatica",
-    "help": "Guida",
-    "close": "Chiudi",
-    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
-    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
-    "download": "Scarica HTML per l’uso offline",
-    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
-    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
-    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
-    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
-    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
-    "feedback": "Segnala problema / suggerimento / idea",
-    "moreApps": "Altre app di TaiOne ↗",
-    "moreAppsAria": "Altre app di TaiOne (si apre in una nuova scheda)",
-    "share": "Condividi",
-    "shareCopied": "Link copiato.",
-    "shareFailed": "Impossibile condividere o copiare il link.",
-    "clear": "Azzera",
-    "checkUpdate": "Cerca e installa aggiornamenti",
-    "checking": "Verifica in corso…",
-    "latest": "Hai già la versione più recente.",
-    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
-  },
-  "ru": {
-    "name": "Русский",
-    "pastTitle": "История версий",
-    "pastCurrent": "Текущая версия",
-    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
-    "openPast": "Открыть",
-    "savePast": "Скачать",
-    "pastAll": "Все версии",
-    "pastLoading": "Загрузка…",
-    "pastEmpty": "Нет доступных предыдущих версий.",
-    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
-    "language": "Язык",
-    "auto": "Автоматически",
-    "help": "Справка",
-    "close": "Закрыть",
-    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
-    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
-    "download": "Скачать HTML для работы офлайн",
-    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
-    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
-    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
-    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
-    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
-    "feedback": "Сообщить о проблеме / идея / пожелание",
-    "moreApps": "Другие приложения TaiOne ↗",
-    "moreAppsAria": "Другие приложения TaiOne (откроется в новой вкладке)",
-    "share": "Поделиться",
-    "shareCopied": "Ссылка скопирована.",
-    "shareFailed": "Не удалось поделиться или скопировать ссылку.",
-    "clear": "Сброс",
-    "checkUpdate": "Проверить и установить обновления",
-    "checking": "Проверка…",
-    "latest": "У вас последняя версия.",
-    "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
-  },
-  "tr": {
-    "name": "Türkçe",
-    "pastTitle": "Sürüm geçmişi",
-    "pastCurrent": "Geçerli sürüm",
-    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
-    "openPast": "Aç",
-    "savePast": "İndir",
-    "pastAll": "Tüm sürümleri göster",
-    "pastLoading": "Yükleniyor…",
-    "pastEmpty": "Önceki sürüm yok.",
-    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
-    "language": "Dil",
-    "auto": "Otomatik",
-    "help": "Yardım",
-    "close": "Kapat",
-    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
-    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
-    "download": "Çevrimdışı HTML dosyasını indir",
-    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
-    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
-    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
-    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
-    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
-    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
-    "moreApps": "TaiOne’un diğer uygulamaları ↗",
-    "moreAppsAria": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
-    "share": "Paylaş",
-    "shareCopied": "Bağlantı kopyalandı.",
-    "shareFailed": "Bağlantı paylaşılamadı veya kopyalanamadı.",
-    "clear": "Sıfırla",
-    "checkUpdate": "Güncellemeleri denetle ve yükle",
-    "checking": "Kontrol ediliyor…",
-    "latest": "Sürüm güncel.",
-    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
-  },
-  "ar": {
-    "name": "العربية",
-    "pastTitle": "سجل الإصدارات",
-    "pastCurrent": "الإصدار الحالي",
-    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
-    "openPast": "فتح",
-    "savePast": "تنزيل",
-    "pastAll": "عرض كل الإصدارات",
-    "pastLoading": "جارٍ التحميل…",
-    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
-    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
-    "language": "اللغة",
-    "auto": "تلقائي",
-    "help": "المساعدة",
-    "close": "إغلاق",
-    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
-    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
-    "download": "تنزيل ملف HTML للعمل دون اتصال",
-    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
-    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
-    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
-    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
-    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
-    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
-    "moreApps": "المزيد من تطبيقات TaiOne ↗",
-    "moreAppsAria": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)",
-    "share": "مشاركة",
-    "shareCopied": "تم نسخ الرابط.",
-    "shareFailed": "تعذّرت مشاركة الرابط أو نسخه.",
-    "clear": "مسح",
-    "checkUpdate": "التحقق من التحديثات وتثبيتها",
-    "checking": "جارٍ التحقّق…",
-    "latest": "لديك أحدث إصدار.",
-    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
-  },
-  "hi": {
-    "name": "हिन्दी",
-    "pastTitle": "संस्करण इतिहास",
-    "pastCurrent": "मौजूदा संस्करण",
-    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
-    "openPast": "खोलें",
-    "savePast": "डाउनलोड करें",
-    "pastAll": "सभी संस्करण दिखाएँ",
-    "pastLoading": "लोड हो रहा है…",
-    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
-    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
-    "language": "भाषा",
-    "auto": "स्वचालित",
-    "help": "सहायता",
-    "close": "बंद करें",
-    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
-    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
-    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
-    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
-    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
-    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
-    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
-    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
-    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
-    "moreApps": "TaiOne के अन्य ऐप ↗",
-    "moreAppsAria": "TaiOne के अन्य ऐप (नए टैब में खुलेगा)",
-    "share": "शेयर करें",
-    "shareCopied": "लिंक कॉपी किया गया।",
-    "shareFailed": "लिंक शेयर या कॉपी नहीं किया जा सका।",
-    "clear": "रीसेट",
-    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
-    "checking": "जाँच जारी है…",
-    "latest": "आपके पास नवीनतम संस्करण है।",
-    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
-  },
-  "bn": {
-    "name": "বাংলা",
-    "pastTitle": "সংস্করণের ইতিহাস",
-    "pastCurrent": "বর্তমান সংস্করণ",
-    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
-    "openPast": "খুলুন",
-    "savePast": "ডাউনলোড",
-    "pastAll": "সব সংস্করণ দেখুন",
-    "pastLoading": "লোড হচ্ছে…",
-    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
-    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
-    "language": "ভাষা",
-    "auto": "স্বয়ংক্রিয়",
-    "help": "সহায়তা",
-    "close": "বন্ধ করুন",
-    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
-    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
-    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
-    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
-    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
-    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
-    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
-    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
-    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
-    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
-    "moreAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাবে খুলবে)",
-    "share": "শেয়ার করুন",
-    "shareCopied": "লিঙ্ক কপি হয়েছে।",
-    "shareFailed": "লিঙ্ক শেয়ার বা কপি করা যায়নি।",
-    "clear": "মুছুন",
-    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
-    "checking": "যাচাই চলছে…",
-    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
-    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
-  },
-  "id": {
-    "name": "Bahasa Indonesia",
-    "pastTitle": "Riwayat versi",
-    "pastCurrent": "Versi saat ini",
-    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
-    "openPast": "Buka",
-    "savePast": "Unduh",
-    "pastAll": "Tampilkan semua versi",
-    "pastLoading": "Memuat…",
-    "pastEmpty": "Belum ada versi sebelumnya.",
-    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+  "ms": {
+    "name": "Bahasa Melayu",
+    "appTitle": "Gaji Bersih EPF & PCB",
+    "regionBadge": "MY Sahaja",
     "language": "Bahasa",
-    "auto": "Otomatis",
-    "help": "Bantuan",
+    "auto": "Automatik",
+    "help": "Bantuan & Panduan Berkanun",
     "close": "Tutup",
-    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
-    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
-    "download": "Unduh HTML untuk penggunaan offline",
-    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
-    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
-    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
-    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
-    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
-    "feedback": "Laporkan masalah / saran / ide aplikasi",
-    "moreApps": "Aplikasi TaiOne lainnya ↗",
-    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
-    "share": "Bagikan",
-    "shareCopied": "Tautan disalin.",
-    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
-    "clear": "Hapus",
-    "checkUpdate": "Periksa dan instal pembaruan",
-    "checking": "Memeriksa…",
-    "latest": "Versi sudah terbaru.",
-    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
-  },
-  "vi": {
-    "name": "Tiếng Việt",
-    "pastTitle": "Lịch sử phiên bản",
-    "pastCurrent": "Phiên bản hiện tại",
-    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
-    "openPast": "Mở",
-    "savePast": "Tải xuống",
-    "pastAll": "Hiện tất cả phiên bản",
-    "pastLoading": "Đang tải…",
-    "pastEmpty": "Chưa có phiên bản cũ.",
-    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
-    "language": "Ngôn ngữ",
-    "auto": "Tự động",
-    "help": "Hướng dẫn",
-    "close": "Đóng",
-    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
-    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
-    "download": "Tải tệp HTML dùng ngoại tuyến",
-    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
-    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
-    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
-    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
-    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
-    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
-    "moreApps": "Ứng dụng khác của TaiOne ↗",
-    "moreAppsAria": "Ứng dụng khác của TaiOne (mở trong thẻ mới)",
-    "share": "Chia sẻ",
-    "shareCopied": "Đã sao chép liên kết.",
-    "shareFailed": "Không thể chia sẻ hoặc sao chép liên kết.",
-    "clear": "Xóa",
-    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
-    "checking": "Đang kiểm tra…",
-    "latest": "Bạn đang dùng phiên bản mới nhất.",
-    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
-  },
-  "th": {
-    "name": "ไทย",
-    "pastTitle": "ประวัติเวอร์ชัน",
-    "pastCurrent": "เวอร์ชันปัจจุบัน",
-    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
-    "openPast": "เปิด",
-    "savePast": "ดาวน์โหลด",
-    "pastAll": "แสดงทุกเวอร์ชัน",
-    "pastLoading": "กำลังโหลด…",
-    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
-    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
-    "language": "ภาษา",
-    "auto": "อัตโนมัติ",
-    "help": "วิธีใช้",
-    "close": "ปิด",
-    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
-    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
-    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
-    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
-    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
-    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
-    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
-    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
-    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
-    "moreApps": "แอปอื่น ๆ ของ TaiOne ↗",
-    "moreAppsAria": "แอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)",
-    "share": "แชร์",
-    "shareCopied": "คัดลอกลิงก์แล้ว",
-    "shareFailed": "ไม่สามารถแชร์หรือคัดลอกลิงก์ได้",
-    "clear": "ล้าง",
-    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
-    "checking": "กำลังตรวจสอบ…",
-    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
-    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "lawReviewWarning": "Tarikh semakan berkanun (2027-01-01) telah berlalu. Sila rujuk pengumuman terkini KWSP, PERKESO & LHDN; pengiraan kekal dibuka untuk rujukan.",
+    "tabInput": "Gaji & Profil",
+    "tabPayslip": "Gaji Bersih & Slip",
+    "heroNetLabel": "Anggaran Gaji Bersih Bulanan",
+    "heroGrossLabel": "Gaji Kasar Diperlukan",
+    "heroTargetSub": "Sasaran bersih {target} → bersih sebenar {actual}",
+    "heroEmployerSub": "Kos majikan: {cost}/bln · Potongan: {ded}/bln",
+    "takeHomePill": "{pct}% bawa pulang",
+    "barNet": "Gaji Bersih",
+    "barEpf": "KWSP",
+    "barSocsoEis": "PERKESO/SIP",
+    "barPcb": "PCB",
+    "dirLabel": "Arah pengiraan",
+    "dirGrossToNet": "Kasar → Bersih",
+    "dirNetToGross": "Sasaran Bersih → Kasar",
+    "salaryGrossLabel": "Gaji kasar bulanan (RM)",
+    "salaryTargetLabel": "Sasaran gaji bersih bulanan (RM)",
+    "profileLabel": "Kategori pekerja (KWSP / PERKESO)",
+    "profileCitizenU60": "Warganegara / PR (< 60 thn)",
+    "profileCitizen60Plus": "Warganegara / PR (≥ 60 thn)",
+    "profileForeign": "Bukan Warganegara (Pekerja Asing)",
+    "pcbCatLabel": "Kategori perkahwinan PCB LHDN",
+    "pcbCat1": "Kat 1 · Bujang",
+    "pcbCat2": "Kat 2 · Berkahwin (Pasangan tidak bekerja)",
+    "pcbCat3": "Kat 3 · Berkahwin (Pasangan bekerja)",
+    "advSummary": "Pelepasan cukai & pengecualian (pilihan)",
+    "childrenLabel": "Bilangan anak (pelepasan RM 2,000/anak)",
+    "tp1Label": "Pelepasan TP1 tambahan (RM/tahun)",
+    "zakatLabel": "Zakat / Fitrah bulanan (RM/bulan)",
+    "residencyLabel": "Status pemastautin cukai",
+    "resResident": "Pemastautin (≥ 182 hari · Progresif)",
+    "resNonResident": "Bukan Pemastautin (Kadar rata 30%)",
+    "loadSample": "Contoh · 5.5k",
+    "mobileStripNet": "Gaji Bersih: {val} ({pct}%)",
+    "mobileStripGross": "Gaji Kasar: {val} ({pct}%)",
+    "mobileStripCta": "Slip →",
+    "reset": "Set semula",
+    "copySummary": "Salin ringkasan",
+    "printSlip": "Cetak slip A4",
+    "slipHeading": "ANGGARAN SLIP GAJI & CARUMAN BERKANUN",
+    "slipSub": "Malaysia 2025–2026 · KWSP / PERKESO / LHDN",
+    "colItem": "Komponen",
+    "colRate": "Asas / Kadar",
+    "colAmount": "Bulanan (RM)",
+    "rowGross": "Gaji Kasar",
+    "rowEpfEe": "KWSP (EPF) · Pekerja",
+    "rowSocsoEe": "PERKESO (SOCSO) · Pekerja",
+    "rowEisEe": "SIP (EIS) · Pekerja",
+    "rowPcb": "Cukai Pendapatan PCB / MTD (LHDN)",
+    "rowNet": "Gaji Bersih Bawa Pulang",
+    "secEmployer": "Caruman Berkanun Majikan",
+    "rowEpfEr": "KWSP (EPF) · Majikan",
+    "rowSocsoEr": "PERKESO (SOCSO) · Majikan",
+    "rowEisEr": "SIP (EIS) · Majikan",
+    "rowEmployerCost": "Jumlah Kos Majikan",
+    "secAnnual": "Asas PCB Tahunan (TT 2025–2026)",
+    "rowAnnualGross": "Pendapatan kasar tahunan",
+    "rowAnnualReliefs": "Jumlah pelepasan cukai",
+    "rowChargeable": "Pendapatan bercukai",
+    "rowMarginal": "Kadar marginal / efektif",
+    "rateEpfCliff": "{pct}% (≤ RM 5k: 13% Majikan, > RM 5k: 12%)",
+    "rateEpfFlat": "Kadar berkanun {pct}%",
+    "rateSocsoCat1": "Jadual Kat 1 (had siling RM 6,000)",
+    "rateSocsoCat2": "Kat 2 bencana kerja shj (had RM 6,000)",
+    "rateEisOn": "0.2% (had siling RM 6,000)",
+    "rateEisOff": "Dikecualikan (≥ 60 / Bukan warganegara)",
+    "ratePcbRes": "Progresif TT 2025–2026 (< RM 10 = RM 0)",
+    "ratePcbNonRes": "Kadar rata 30% (Bukan pemastautin)",
+    "copied": "Ringkasan gaji disalin.",
+    "copyFallback": "Gagal disalin. Sila pilih teks daripada slip.",
+    "resetDone": "Ditetapkan semula ke RM 0.00.",
+    "sampleLoaded": "Contoh RM 5,500.00 dimuatkan.",
+    "undo": "Buat asal",
+    "disclaimerShort": "Anggaran setempat sahaja (kadar Malaysia 2025–2026: KWSP, PERKESO & LHDN). Bukan nasihat cukai, guaman, atau gaji rasmi.",
+    "rulesHeading": "Peraturan Berkanun Malaysia 2025–2026",
+    "rulesEpfNote": "Caruman KWSP mengikut Jadual Ketiga (selang RM 20 hingga RM 5,000, selang RM 100 hingga RM 20,000, dibundarkan ke atas ke Ringgit terdekat). Warganegara/PR < 60: pekerja 11%; majikan 13% bagi gaji ≤ RM 5,000 dan 12% melebihi RM 5,000. Umur ≥ 60: 0% pekerja / 4% majikan. Pekerja asing: 2% pekerja / 2% majikan.",
+    "rulesSocsoNote": "PERKESO (Akta 4) & SIP/EIS (Akta 800) tertakluk pada had siling gaji RM 6,000 sebulan (maks Kat 1 PERKESO RM 29.75 pekerja / RM 104.15 majikan; SIP RM 11.90 pekerja / RM 11.90 majikan). Pekerja ≥ 60 dan bukan warganegara hanya dilindungi skim Bencana Kerja dan dikecualikan SIP.",
+    "rulesPcbNote": "PCB LHDN menggunakan kadar pemastautin TT 2025–2026 (0%–30%), pelepasan individu RM 9,000, pasangan RM 4,000 (Kat 2), anak RM 2,000/orang, KWSP terhad RM 4,000/thn, PERKESO+SIP terhad RM 350/thn, rebat RM 400/RM 800 bagi pendapatan bercukai ≤ RM 35,000, rebat Zakat 1-untuk-1, dan potongan minimum RM 10.",
+    "regionHeading": "Wilayah Berkuat Kuasa & Penafian",
+    "regionNotice": "Direka khusus untuk anggaran penggajian Malaysia (MY). Berfungsi 100% secara setempat dalam pelayar anda tanpa muat naik data. Keputusan adalah untuk rujukan sahaja dan bukan nasihat cukai, undang-undang, atau penggajian rasmi. Sahkan pengiraan rasmi melalui i-Akaun KWSP, PERKESO ASSIST, dan LHDN e-PCB Plus.",
+    "share": "Kongsi",
+    "shareCopied": "Pautan disalin.",
+    "shareFailed": "Tidak dapat berkongsi atau menyalin pautan.",
+    "moreApps": "Lagi aplikasi oleh TaiOne ↗",
+    "moreAppsAria": "Lagi aplikasi oleh TaiOne (dibuka dalam tab baharu)",
+    "pastTitle": "Sejarah versi",
+    "pastCurrent": "Versi semasa",
+    "pastHint": "Buka versi tetap dalam tab baharu dengan tetapan berasingan, atau muat turun fail HTML. Aplikasi semasa anda kekal tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Muat turun",
+    "pastAll": "Tunjukkan semua versi",
+    "pastLoading": "Sedang memuatkan…",
+    "pastEmpty": "Tiada versi terdahulu tersedia.",
+    "pastUnavailable": "Sambung ke internet dan buka semula sejarah versi untuk mencuba lagi.",
+    "installApple": "Dalam Safari, ketik Kongsi → Tambah ke Skrin Utama → Tambah.",
+    "installAndroid": "Dalam Chrome, buka menu ⋮ dan pilih Pasang atau Tambah ke skrin utama. Ikut arahan.",
+    "download": "Muat turun HTML luar talian",
+    "browserUpdates": "Pelayar anda menyemak kemas kini apabila anda membuka halaman ini.",
+    "updates": "Untuk mengemas kini aplikasi yang dipasang ini, pilih “Semak kemas kini dan pasang”. Versi baharu berkuat kuasa apabila anda membukanya semula.",
+    "downloadHelp": "Simpan versi semasa sebagai fail HTML luar talian. Ini tidak mengemas kini aplikasi yang dipasang. Muat turun semula untuk versi lebih baharu.",
+    "fixedVersion": "Fail HTML tidak pernah mengemas kini dirinya sendiri, walaupun dalam talian. Muat turun semula untuk versi lebih baharu.",
+    "author": "TaiOne berbunyi seperti Taiwan. Jika alat kecil ini memudahkan hari anda, semoga ia membawa Taiwan lebih dekat di hati anda.",
+    "feedback": "Laporkan isu / cadangan / permintaan",
+    "checkUpdate": "Semak kemas kini dan pasang",
+    "checking": "Menyemak…",
+    "latest": "Sudah dikemas kini.",
+    "updated": "Kemas kini disimpan. Ia akan digunakan apabila anda membuka semula aplikasi.",
+    "updateFailed": "Kemas kini gagal. Cuba lagi apabila dalam talian.",
+    "summaryTemplate": "Gaji Bersih EPF & PCB Malaysia (2025–2026)\nGaji Kasar: RM {gross}\nKWSP (Pekerja): −RM {epfEe}\nPERKESO (Pekerja): −RM {socsoEe}\nSIP/EIS (Pekerja): −RM {eisEe}\nCukai PCB: −RM {pcb}\nGaji Bersih: RM {net} ({pct}%)\nKos Majikan: RM {cost} (KWSP RM {epfEr} + PERKESO RM {socsoEr} + SIP RM {eisEr})"
   }
 };
 
 function matchLanguage(tag) {
   if (!tag) return;
-  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
-  if (base === 'zh') {
-    if (parts.includes('hant')) return 'zh-TW';
-    if (parts.includes('hans')) return 'zh-CN';
-    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
-  }
-  if (Object.hasOwn(messages, base)) return base;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'ms' || base === 'en') return base;
 }
 
 function detectLanguage(preferences, language) {
@@ -818,16 +1331,404 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
+// Malaysia statutory payroll calculation engine (integer sen arithmetic, 1 RM = 100 sen).
+// Covers KWSP EPF (Third Schedule), PERKESO SOCSO (Act 4, RM 6,000 cap),
+// PERKESO EIS / SIP (Act 800, RM 6,000 cap), and LHDN PCB / MTD (YA 2025-2026).
+
+const LAW_META = Object.freeze({
+  region: 'MY',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2027-01-01',
+  authority: 'KWSP (EPF), PERKESO (SOCSO/EIS) & LHDN (HASiL)',
+  officialUrl: 'https://www.hasil.gov.my/'
+});
+
+const MAX_MONTHLY_SEN = 100_000_000; // RM 1,000,000.00/month
+const EPF_EMPLOYER_CLIFF_SEN = 500_000; // RM 5,000.00
+const EPF_SCHEDULE_CEILING_SEN = 2_000_000; // RM 20,000.00
+const SOCSO_EIS_CEILING_SEN = 600_000; // RM 6,000.00 (effective Oct 2024+)
+
+const EPF_RELIEF_ANNUAL_CAP_SEN = 400_000; // RM 4,000/yr
+const SOCSO_EIS_RELIEF_ANNUAL_CAP_SEN = 35_000; // RM 350/yr
+const INDIVIDUAL_RELIEF_SEN = 900_000; // RM 9,000/yr
+const SPOUSE_RELIEF_SEN = 400_000; // RM 4,000/yr
+const CHILD_RELIEF_SEN = 200_000; // RM 2,000/yr per child
+const REBATE_THRESHOLD_SEN = 3_500_000; // RM 35,000/yr chargeable income
+const INDIVIDUAL_REBATE_SEN = 40_000; // RM 400/yr
+const SPOUSE_REBATE_SEN = 40_000; // RM 400/yr (Cat 2)
+const PCB_MIN_SEN = 1_000; // RM 10.00/month minimum deduction
+
+// LHDN YA 2025-2026 Resident Individual Tax Brackets (in sen).
+// [upperSen, ratePct, baseTaxSen, bandFloorSen]
+const TAX_BRACKETS = Object.freeze([
+  Object.freeze({ minSen: 0, maxSen: 500_000, ratePct: 0, baseTaxSen: 0 }),
+  Object.freeze({ minSen: 500_000, maxSen: 2_000_000, ratePct: 1, baseTaxSen: 0 }),
+  Object.freeze({ minSen: 2_000_000, maxSen: 3_500_000, ratePct: 3, baseTaxSen: 15_000 }),
+  Object.freeze({ minSen: 3_500_000, maxSen: 5_000_000, ratePct: 6, baseTaxSen: 60_000 }),
+  Object.freeze({ minSen: 5_000_000, maxSen: 7_000_000, ratePct: 11, baseTaxSen: 150_000 }),
+  Object.freeze({ minSen: 7_000_000, maxSen: 10_000_000, ratePct: 19, baseTaxSen: 370_000 }),
+  Object.freeze({ minSen: 10_000_000, maxSen: 40_000_000, ratePct: 25, baseTaxSen: 940_000 }),
+  Object.freeze({ minSen: 40_000_000, maxSen: 60_000_000, ratePct: 26, baseTaxSen: 8_440_000 }),
+  Object.freeze({ minSen: 60_000_000, maxSen: 200_000_000, ratePct: 28, baseTaxSen: 13_640_000 }),
+  Object.freeze({ minSen: 200_000_000, maxSen: Infinity, ratePct: 30, baseTaxSen: 52_840_000 })
+]);
+
+const PROFILES = ['citizen_u60', 'citizen_60plus', 'foreign'];
+const PCB_CATEGORIES = ['cat1', 'cat2', 'cat3'];
+const RESIDENCIES = ['resident', 'nonresident'];
+
+function parseIsoDateUtc(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const ms = Date.UTC(year, month - 1, day);
+  const check = new Date(ms);
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    return null;
+  }
+  return ms;
+}
+
+function isLawReviewDue(meta = LAW_META, nowMs = Date.now()) {
+  const dueMs = parseIsoDateUtc(meta?.reviewDue);
+  if (dueMs === null) return false;
+  const d = new Date(nowMs);
+  const todayUtc = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return todayUtc >= dueMs;
+}
+
+function ringgitToSen(val, fallbackSen = 0) {
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return fallbackSen;
+    return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(val * 100)));
+  }
+  const cleaned = String(val ?? '').replace(/[,\sRMrm]/g, '').trim();
+  if (!cleaned) return fallbackSen;
+  const n = Number(cleaned);
+  if (!Number.isFinite(n)) return fallbackSen;
+  return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(n * 100)));
+}
+
+function clampSen(sen, fallback = 0) {
+  const n = Number(sen);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(n)));
+}
+
+function normalizeConfig(input = {}) {
+  const dir = input.dir === 'netToGross' ? 'netToGross' : 'grossToNet';
+  const amountSen = clampSen(input.amountSen, 550_000);
+  const profile = PROFILES.includes(input.profile) ? input.profile : 'citizen_u60';
+  const pcbCategory = PCB_CATEGORIES.includes(input.pcbCategory) ? input.pcbCategory : 'cat1';
+  const childrenRaw = Number(input.children);
+  const children = Number.isFinite(childrenRaw) ? Math.min(10, Math.max(0, Math.round(childrenRaw))) : 0;
+  const residency = RESIDENCIES.includes(input.residency) ? input.residency : 'resident';
+  const tp1AnnualSen = clampSen(input.tp1AnnualSen, 0);
+  const zakatMonthlySen = clampSen(input.zakatMonthlySen, 0);
+  return { dir, amountSen, profile, pcbCategory, children, residency, tp1AnnualSen, zakatMonthlySen };
+}
+
+function calculateEpf(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 1_000) {
+    return { employeeSen: 0, employerSen: 0, employeeRatePct: 0, employerRatePct: 0, bracketUpperSen: 0 };
+  }
+
+  let employeeRatePct = 11;
+  let employerRatePct = wageSen <= EPF_EMPLOYER_CLIFF_SEN ? 13 : 12;
+
+  if (profile === 'citizen_60plus') {
+    employeeRatePct = 0;
+    employerRatePct = 4;
+  } else if (profile === 'foreign') {
+    employeeRatePct = 2;
+    employerRatePct = 2;
+  }
+
+  if (wageSen <= EPF_SCHEDULE_CEILING_SEN) {
+    const stepSen = wageSen <= EPF_EMPLOYER_CLIFF_SEN ? 2_000 : 10_000;
+    const bracketUpperSen = Math.ceil(wageSen / stepSen) * stepSen;
+    const bracketUpperRm = bracketUpperSen / 100;
+    const employeeRm = employeeRatePct > 0 ? Math.ceil((bracketUpperRm * employeeRatePct) / 100) : 0;
+    const employerRm = employerRatePct > 0 ? Math.ceil((bracketUpperRm * employerRatePct) / 100) : 0;
+    return {
+      employeeSen: employeeRm * 100,
+      employerSen: employerRm * 100,
+      employeeRatePct,
+      employerRatePct,
+      bracketUpperSen
+    };
+  }
+
+  // Above RM 20,000: calculated on exact wage, rounded up to the next Ringgit.
+  const employeeSen = employeeRatePct > 0 ? Math.ceil((wageSen * employeeRatePct) / 10_000) * 100 : 0;
+  const employerSen = employerRatePct > 0 ? Math.ceil((wageSen * employerRatePct) / 10_000) * 100 : 0;
+  return {
+    employeeSen,
+    employerSen,
+    employeeRatePct,
+    employerRatePct,
+    bracketUpperSen: wageSen
+  };
+}
+
+function roundToNearest5Sen(tenthSenNum, tenthSenDen) {
+  // Round (num / den) sen to nearest 5 sen using integer arithmetic.
+  // Result = Math.round((num / den) / 5) * 5
+  return Math.floor((tenthSenNum * 2 + tenthSenDen * 5) / (tenthSenDen * 10)) * 5;
+}
+
+function calculateSocso(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 0) return { employeeSen: 0, employerSen: 0, category: profile === 'citizen_u60' ? 1 : 2 };
+
+  const cat1 = profile === 'citizen_u60';
+  if (wageSen <= 3_000) {
+    return cat1 ? { employeeSen: 10, employerSen: 40, category: 1 } : { employeeSen: 0, employerSen: 30, category: 2 };
+  }
+  if (wageSen <= 5_000) {
+    return cat1 ? { employeeSen: 20, employerSen: 70, category: 1 } : { employeeSen: 0, employerSen: 50, category: 2 };
+  }
+  if (wageSen <= 7_000) {
+    return cat1 ? { employeeSen: 30, employerSen: 105, category: 1 } : { employeeSen: 0, employerSen: 75, category: 2 };
+  }
+  if (wageSen <= 10_000) {
+    return cat1 ? { employeeSen: 40, employerSen: 150, category: 1 } : { employeeSen: 0, employerSen: 110, category: 2 };
+  }
+
+  const cappedSen = Math.min(wageSen, SOCSO_EIS_CEILING_SEN);
+  const bracketIdx = Math.min(59, Math.ceil(cappedSen / 10_000) - 1);
+  const midpointRm = bracketIdx * 100 + 50;
+
+  if (cat1) {
+    const employeeSen = roundToNearest5Sen(midpointRm * 50, 100); // 0.50% -> RM 29.75 at 5950
+    const employerSen = roundToNearest5Sen(midpointRm * 175, 100); // 1.75% -> RM 104.15 at 5950
+    return { employeeSen, employerSen, category: 1 };
+  }
+  const employerSen = roundToNearest5Sen(midpointRm * 125, 100); // 1.25% -> RM 74.40 at 5950
+  return { employeeSen: 0, employerSen, category: 2 };
+}
+
+function calculateEis(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (profile !== 'citizen_u60' || wageSen <= 0) {
+    return { employeeSen: 0, employerSen: 0, applicable: false };
+  }
+  if (wageSen <= 3_000) return { employeeSen: 5, employerSen: 5, applicable: true };
+  if (wageSen <= 7_000) return { employeeSen: 10, employerSen: 10, applicable: true };
+  if (wageSen <= 10_000) return { employeeSen: 20, employerSen: 20, applicable: true };
+
+  const cappedSen = Math.min(wageSen, SOCSO_EIS_CEILING_SEN);
+  const bracketIdx = Math.min(59, Math.ceil(cappedSen / 10_000) - 1);
+  const midpointRm = bracketIdx * 100 + 50;
+  const shareSen = Math.round(midpointRm * 20 / 100); // 0.2% of midpoint RM in sen (exact 10-sen multiple)
+  return { employeeSen: shareSen, employerSen: shareSen, applicable: true };
+}
+
+function calculateResidentAnnualTaxSen(chargeableSen, pcbCategory = 'cat1') {
+  const p = Math.max(0, Math.round(chargeableSen));
+  let grossTaxSen = 0;
+  let marginalRatePct = 0;
+
+  for (const band of TAX_BRACKETS) {
+    if (p <= band.maxSen) {
+      grossTaxSen = band.baseTaxSen + Math.round(((p - band.minSen) * band.ratePct) / 100);
+      marginalRatePct = band.ratePct;
+      break;
+    }
+  }
+
+  let rebateSen = 0;
+  if (p <= REBATE_THRESHOLD_SEN) {
+    rebateSen = pcbCategory === 'cat2' ? INDIVIDUAL_REBATE_SEN + SPOUSE_REBATE_SEN : INDIVIDUAL_REBATE_SEN;
+  }
+
+  const netAnnualTaxSen = Math.max(0, grossTaxSen - rebateSen);
+  return { grossTaxSen, rebateSen, netAnnualTaxSen, marginalRatePct };
+}
+
+function calculatePcb(grossSen, epfEmployeeSen, socsoEisEmployeeSen, cfg) {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 0) {
+    return {
+      monthlyPcbSen: 0,
+      annualGrossSen: 0,
+      annualReliefsSen: 0,
+      chargeableIncomeSen: 0,
+      annualTaxSen: 0,
+      marginalRatePct: 0,
+      effectiveTaxRatePct: 0
+    };
+  }
+
+  if (cfg.residency === 'nonresident') {
+    const monthlyPcbSen = roundToNearest5Sen(wageSen * 30, 100);
+    return {
+      monthlyPcbSen,
+      annualGrossSen: wageSen * 12,
+      annualReliefsSen: 0,
+      chargeableIncomeSen: wageSen * 12,
+      annualTaxSen: monthlyPcbSen * 12,
+      marginalRatePct: 30,
+      effectiveTaxRatePct: 30
+    };
+  }
+
+  const annualGrossSen = wageSen * 12;
+  const annualEpfReliefSen = Math.min(epfEmployeeSen * 12, EPF_RELIEF_ANNUAL_CAP_SEN);
+  const annualSocsoEisReliefSen = Math.min(socsoEisEmployeeSen * 12, SOCSO_EIS_RELIEF_ANNUAL_CAP_SEN);
+  const spouseReliefSen = cfg.pcbCategory === 'cat2' ? SPOUSE_RELIEF_SEN : 0;
+  const childReliefSen = cfg.children * CHILD_RELIEF_SEN;
+  const annualReliefsSen =
+    INDIVIDUAL_RELIEF_SEN +
+    spouseReliefSen +
+    childReliefSen +
+    annualEpfReliefSen +
+    annualSocsoEisReliefSen +
+    cfg.tp1AnnualSen;
+
+  const chargeableIncomeSen = Math.max(0, annualGrossSen - annualReliefsSen);
+  const tax = calculateResidentAnnualTaxSen(chargeableIncomeSen, cfg.pcbCategory);
+
+  const rawMonthlyBeforeZakat = Math.round(tax.netAnnualTaxSen / 12);
+  const afterZakatSen = Math.max(0, rawMonthlyBeforeZakat - cfg.zakatMonthlySen);
+  const monthlyPcbSen = afterZakatSen < PCB_MIN_SEN ? 0 : roundToNearest5Sen(afterZakatSen, 1);
+
+  return {
+    monthlyPcbSen,
+    annualGrossSen,
+    annualReliefsSen,
+    chargeableIncomeSen,
+    annualTaxSen: tax.netAnnualTaxSen,
+    marginalRatePct: tax.marginalRatePct,
+    effectiveTaxRatePct: annualGrossSen > 0 ? +((monthlyPcbSen * 12 * 100) / annualGrossSen).toFixed(2) : 0
+  };
+}
+
+function calculateGrossToNet(grossSen, cfg) {
+  const gross = clampSen(grossSen, 0);
+  const epf = calculateEpf(gross, cfg.profile);
+  const socso = calculateSocso(gross, cfg.profile);
+  const eis = calculateEis(gross, cfg.profile);
+  const pcb = calculatePcb(gross, epf.employeeSen, socso.employeeSen + eis.employeeSen, cfg);
+
+  const totalEeStatutorySen = epf.employeeSen + socso.employeeSen + eis.employeeSen;
+  const totalEeDeductionSen = totalEeStatutorySen + pcb.monthlyPcbSen;
+  const netSen = gross - totalEeDeductionSen;
+
+  const totalErContribSen = epf.employerSen + socso.employerSen + eis.employerSen;
+  const employerCostSen = gross + totalErContribSen;
+
+  return {
+    grossSen: gross,
+    netSen,
+    epf,
+    socso,
+    eis,
+    pcb,
+    totalEeStatutorySen,
+    totalEeDeductionSen,
+    totalErContribSen,
+    employerCostSen,
+    takeHomePct: gross > 0 ? +((netSen * 100) / gross).toFixed(1) : 0
+  };
+}
+
+function solveGrossForTargetNet(targetNetSen, cfg) {
+  const target = clampSen(targetNetSen, 0);
+  if (target === 0) return calculateGrossToNet(0, cfg);
+
+  let lo = target;
+  let hi = Math.min(MAX_MONTHLY_SEN, target * 2 + 500_000);
+  while (hi < MAX_MONTHLY_SEN && calculateGrossToNet(hi, cfg).netSen < target) {
+    hi = Math.min(MAX_MONTHLY_SEN, hi * 2);
+  }
+
+  let best = calculateGrossToNet(hi, cfg);
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const res = calculateGrossToNet(mid, cfg);
+    if (res.netSen >= target) {
+      best = res;
+      hi = mid - 1;
+    } else {
+      lo = mid + 1;
+    }
+  }
+  return best;
+}
+
+function evaluatePayroll(input) {
+  const cfg = normalizeConfig(input);
+  const result = cfg.dir === 'netToGross'
+    ? solveGrossForTargetNet(cfg.amountSen, cfg)
+    : calculateGrossToNet(cfg.amountSen, cfg);
+  return { config: cfg, ...result };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    MAX_MONTHLY_SEN,
+    EPF_EMPLOYER_CLIFF_SEN,
+    EPF_SCHEDULE_CEILING_SEN,
+    SOCSO_EIS_CEILING_SEN,
+    TAX_BRACKETS,
+    parseIsoDateUtc,
+    isLawReviewDue,
+    ringgitToSen,
+    clampSen,
+    normalizeConfig,
+    calculateEpf,
+    calculateSocso,
+    calculateEis,
+    calculatePcb,
+    calculateGrossToNet,
+    solveGrossForTargetNet,
+    evaluatePayroll
+  };
+}
+</script>
+<script>
+'use strict';
+
 const el = id => document.getElementById(id);
 const storageKey = 'my-epf-pcb.language';
+const stateKey = 'my-epf-pcb.state.v1';
 const language = el('language');
 const dialog = document.querySelector('dialog');
 const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const DEFAULT_STATE = Object.freeze({
+  dir: 'grossToNet',
+  amountSen: 550_000,
+  profile: 'citizen_u60',
+  pcbCategory: 'cat1',
+  children: 0,
+  residency: 'resident',
+  tp1AnnualSen: 0,
+  zakatMonthlySen: 0
+});
+
+let state = loadState();
+let undoSnapshot = null;
 let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? (options.canUndo ? 4000 : 2000);
   clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+  }
   if (typeof toast.showPopover === 'function') {
     try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
     try { toast.showPopover(); } catch {}
@@ -835,26 +1736,82 @@ function showToast(message, durationMs = 1800) {
   toast.classList.add('show');
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
+    if (undoBtn) undoBtn.hidden = true;
     if (typeof toast.hidePopover === 'function') {
       try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
     }
   }, durationMs);
 }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(stateKey, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or private mode restrictions cleanly.
+  }
+}
+
+function formatNum(sen) {
+  const neg = sen < 0;
+  const abs = Math.abs(Math.round(sen));
+  const rm = Math.floor(abs / 100);
+  const cents = String(abs % 100).padStart(2, '0');
+  const formatted = rm.toLocaleString('en-US') + '.' + cents;
+  return neg ? '−' + formatted : formatted;
+}
+
+function formatRm(sen) {
+  if (sen < 0) return '−RM ' + formatNum(Math.abs(sen));
+  return 'RM ' + formatNum(sen);
+}
+
+function formatInputVal(sen) {
+  if (sen === 0) return '0';
+  return sen % 100 === 0 ? String(sen / 100) : (sen / 100).toFixed(2);
+}
+
+function fmt(tpl, vars) {
+  return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
 let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
 try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
 el('version').textContent = RELEASE;
 language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
 
 function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
+  const code = currentLang();
   const t = messages[code];
   document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
   language.options[0].textContent = t.auto;
   language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
   const moreApps = el('moreApps');
   if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
   const fb = el('feedback');
@@ -863,7 +1820,251 @@ function translate() {
     const params = new URLSearchParams({ app: 'my-epf-pcb', v: ver, lang: code });
     fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
   }
+  render();
 }
+
+function syncInputsFromState() {
+  el('salaryInput').value = formatInputVal(state.amountSen);
+  el('profileSelect').value = state.profile;
+  el('pcbCatSelect').value = state.pcbCategory;
+  el('childrenInput').value = String(state.children);
+  el('tp1Input').value = formatInputVal(state.tp1AnnualSen);
+  el('zakatInput').value = formatInputVal(state.zakatMonthlySen);
+  el('residencySelect').value = state.residency;
+}
+
+function render() {
+  const code = currentLang();
+  const t = messages[code];
+  const res = evaluatePayroll(state);
+  const isReverse = state.dir === 'netToGross';
+
+  const reviewBanner = el('lawReviewBanner');
+  if (reviewBanner) reviewBanner.hidden = !isLawReviewDue(LAW_META);
+
+  el('dirGrossBtn').setAttribute('aria-pressed', String(!isReverse));
+  el('dirNetBtn').setAttribute('aria-pressed', String(isReverse));
+  el('salaryLabel').textContent = isReverse ? t.salaryTargetLabel : t.salaryGrossLabel;
+
+  el('heroLabel').textContent = isReverse ? t.heroGrossLabel : t.heroNetLabel;
+  el('heroOutput').textContent = isReverse ? formatRm(res.grossSen) : formatRm(res.netSen);
+  el('takeHomePill').textContent = fmt(t.takeHomePill, { pct: res.takeHomePct.toFixed(1) });
+  const mobileSum = el('mobileSummaryText');
+  if (mobileSum) {
+    mobileSum.textContent = fmt(isReverse ? t.mobileStripGross : t.mobileStripNet, {
+      val: isReverse ? formatRm(res.grossSen) : formatRm(res.netSen),
+      pct: res.takeHomePct.toFixed(1)
+    });
+  }
+
+  el('heroSub').textContent = isReverse
+    ? fmt(t.heroTargetSub, { target: formatRm(state.amountSen), actual: formatRm(res.netSen) })
+    : fmt(t.heroEmployerSub, { cost: formatRm(res.employerCostSen), ded: formatRm(res.totalEeDeductionSen) });
+
+  const g = res.grossSen || 1;
+  const pctNet = res.grossSen > 0 ? Math.max(0, (res.netSen / g) * 100) : 100;
+  const pctEpf = res.grossSen > 0 ? (res.epf.employeeSen / g) * 100 : 0;
+  const pctSocso = res.grossSen > 0 ? ((res.socso.employeeSen + res.eis.employeeSen) / g) * 100 : 0;
+  const pctPcb = res.grossSen > 0 ? (res.pcb.monthlyPcbSen / g) * 100 : 0;
+  el('barNet').style.width = pctNet.toFixed(2) + '%';
+  el('barEpf').style.width = pctEpf.toFixed(2) + '%';
+  el('barSocso').style.width = pctSocso.toFixed(2) + '%';
+  el('barPcb').style.width = pctPcb.toFixed(2) + '%';
+
+  el('valGross').textContent = formatNum(res.grossSen);
+  el('rateEpfEe').textContent = state.profile === 'citizen_u60'
+    ? fmt(t.rateEpfCliff, { pct: res.epf.employeeRatePct })
+    : fmt(t.rateEpfFlat, { pct: res.epf.employeeRatePct });
+  el('valEpfEe').textContent = formatNum(-res.epf.employeeSen);
+
+  el('rateSocsoEe').textContent = res.socso.category === 1 ? t.rateSocsoCat1 : t.rateSocsoCat2;
+  el('valSocsoEe').textContent = formatNum(-res.socso.employeeSen);
+
+  el('rateEisEe').textContent = res.eis.applicable ? t.rateEisOn : t.rateEisOff;
+  el('valEisEe').textContent = formatNum(-res.eis.employeeSen);
+
+  el('ratePcb').textContent = state.residency === 'nonresident' ? t.ratePcbNonRes : t.ratePcbRes;
+  el('valPcb').textContent = formatNum(-res.pcb.monthlyPcbSen);
+
+  el('rateNet').textContent = res.takeHomePct.toFixed(1) + '%';
+  el('valNet').textContent = formatNum(res.netSen);
+
+  el('rateEpfEr').textContent = fmt(t.rateEpfFlat, { pct: res.epf.employerRatePct });
+  el('valEpfEr').textContent = formatNum(res.epf.employerSen);
+  el('rateSocsoEr').textContent = res.socso.category === 1 ? t.rateSocsoCat1 : t.rateSocsoCat2;
+  el('valSocsoEr').textContent = formatNum(res.socso.employerSen);
+  el('rateEisEr').textContent = res.eis.applicable ? t.rateEisOn : t.rateEisOff;
+  el('valEisEr').textContent = formatNum(res.eis.employerSen);
+  el('valEmployerCost').textContent = formatNum(res.employerCostSen);
+
+  el('valAnnualGross').textContent = formatNum(res.pcb.annualGrossSen);
+  el('valAnnualReliefs').textContent = formatNum(res.pcb.annualReliefsSen);
+  el('valChargeable').textContent = formatNum(res.pcb.chargeableIncomeSen);
+  el('valMarginal').textContent = res.pcb.marginalRatePct + '% / ' + res.pcb.effectiveTaxRatePct.toFixed(2) + '%';
+}
+
+function setActiveTab(tabName) {
+  const inputActive = tabName === 'input';
+  el('tabInput').setAttribute('aria-selected', String(inputActive));
+  el('tabPayslip').setAttribute('aria-selected', String(!inputActive));
+  el('panelInput').classList.toggle('is-active', inputActive);
+  el('panelPayslip').classList.toggle('is-active', !inputActive);
+}
+
+el('tabInput').onclick = () => setActiveTab('input');
+el('tabPayslip').onclick = () => setActiveTab('payslip');
+const mobileSummaryBar = el('mobileSummaryBar');
+if (mobileSummaryBar) mobileSummaryBar.onclick = () => setActiveTab('payslip');
+
+el('dirGrossBtn').onclick = () => {
+  state.dir = 'grossToNet';
+  saveState();
+  render();
+};
+
+el('dirNetBtn').onclick = () => {
+  state.dir = 'netToGross';
+  saveState();
+  render();
+};
+
+el('salaryInput').oninput = e => {
+  state.amountSen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+for (const btn of document.querySelectorAll('.preset-btn')) {
+  btn.onclick = () => {
+    const rm = Number(btn.dataset.preset);
+    state.amountSen = ringgitToSen(rm, 0);
+    el('salaryInput').value = String(rm);
+    saveState();
+    render();
+  };
+}
+
+el('profileSelect').onchange = e => {
+  state.profile = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('pcbCatSelect').onchange = e => {
+  state.pcbCategory = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('childrenInput').oninput = e => {
+  state.children = Number(e.target.value) || 0;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('tp1Input').oninput = e => {
+  state.tp1AnnualSen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+el('zakatInput').oninput = e => {
+  state.zakatMonthlySen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+el('residencySelect').onchange = e => {
+  state.residency = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('sampleBtn').onclick = () => {
+  undoSnapshot = { ...state };
+  state = normalizeConfig(DEFAULT_STATE);
+  syncInputsFromState();
+  saveState();
+  render();
+  showToast(messages[currentLang()].sampleLoaded, { canUndo: true });
+};
+
+el('resetBtn').onclick = () => {
+  undoSnapshot = { ...state };
+  state = normalizeConfig({ ...DEFAULT_STATE, amountSen: 0 });
+  syncInputsFromState();
+  saveState();
+  render();
+  showToast(messages[currentLang()].resetDone, { canUndo: true });
+};
+
+if (undoBtn) {
+  undoBtn.onclick = () => {
+    if (!undoSnapshot) return;
+    state = normalizeConfig(undoSnapshot);
+    undoSnapshot = null;
+    syncInputsFromState();
+    saveState();
+    render();
+    toast.classList.remove('show');
+    undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  };
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+el('copyBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const res = evaluatePayroll(state);
+  const summary = fmt(t.summaryTemplate, {
+    gross: formatNum(res.grossSen),
+    epfEe: formatNum(res.epf.employeeSen),
+    socsoEe: formatNum(res.socso.employeeSen),
+    eisEe: formatNum(res.eis.employeeSen),
+    pcb: formatNum(res.pcb.monthlyPcbSen),
+    net: formatNum(res.netSen),
+    pct: res.takeHomePct.toFixed(1),
+    cost: formatNum(res.employerCostSen),
+    epfEr: formatNum(res.epf.employerSen),
+    socsoEr: formatNum(res.socso.employerSen),
+    eisEr: formatNum(res.eis.employerSen)
+  });
+  const ok = await copyText(summary);
+  showToast(ok ? t.copied : t.copyFallback);
+};
+
+el('printBtn').onclick = () => {
+  window.print();
+};
+
 language.onchange = () => {
   choice = matchLanguage(language.value);
   try {
@@ -873,18 +2074,18 @@ language.onchange = () => {
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
     url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+    history.replaceState(null, '', url);
   }
   translate();
 };
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
 el('help').onclick = () => dialog.showModal();
+
 const shareBtn = el('share');
 if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
   shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
+    const t = messages[currentLang()];
     const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
     const title = document.title;
     const summary = url ? `${title} — ${url}` : title;
@@ -896,37 +2097,13 @@ if (shareBtn) {
         if (err && err.name === 'AbortError') return;
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
-      } catch {}
-    }
-    try {
-      const area = document.createElement('textarea');
-      area.value = summary;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.append(area);
-      area.select();
-      const ok = document.execCommand('copy');
-      area.remove();
-      showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
+    const ok = await copyText(summary);
+    showToast(ok ? t.shareCopied : t.shareFailed);
   };
 }
-translate();
 
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+syncInputsFromState();
+translate();
 </script>
 </body>
 </html>

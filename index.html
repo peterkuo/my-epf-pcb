@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="MY">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="my-epf-pcb — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Malaysia EPF (KWSP), PERKESO SOCSO, EIS &amp; LHDN PCB monthly net salary and employer cost offline calculator (2025–2026 rates).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="my-epf-pcb">
-  <meta property="og:description" content="my-epf-pcb — a simple offline counter for phones, tablets and desktops.">
-  <title>my-epf-pcb</title>
+  <meta property="og:title" content="MY EPF &amp; PCB Net Salary">
+  <meta property="og:description" content="Calculate Malaysia KWSP EPF, PERKESO SOCSO, EIS, and LHDN PCB monthly deductions and net take-home pay offline.">
+  <title>MY EPF &amp; PCB Net Salary</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,21 +26,282 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">my-epf-pcb</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">MY EPF &amp; PCB Net Salary</strong>
+          <span class="region-badge" data-text="regionBadge">MY Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Statutory Guide" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <circle cx="12" cy="17" r="0.8"/>
+      </svg>
+      <span data-text="lawReviewWarning"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabInput" type="button" role="tab" aria-selected="true" aria-controls="panelInput" data-text="tabInput">Salary &amp; Profile</button>
+      <button id="tabPayslip" type="button" role="tab" aria-selected="false" aria-controls="panelPayslip" data-text="tabPayslip">Net Pay &amp; Slip</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInput" class="panel is-active" aria-labelledby="tabInput">
+        <button id="mobileSummaryBar" type="button" class="mobile-summary-bar">
+          <span id="mobileSummaryText" class="num">Net Pay: RM 4,707.55 (85.6%)</span>
+          <span class="mobile-summary-cta" data-text="mobileStripCta">Slip →</span>
+        </button>
+        <div class="card controls-card">
+          <div class="field-group">
+            <span class="label" data-text="dirLabel">Calculation direction</span>
+            <div class="seg-row" role="group" aria-label="Calculation direction">
+              <button id="dirGrossBtn" type="button" class="seg-btn" aria-pressed="true" data-text="dirGrossToNet">Gross → Net</button>
+              <button id="dirNetBtn" type="button" class="seg-btn" aria-pressed="false" data-text="dirNetToGross">Target Net → Gross</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label id="salaryLabel" for="salaryInput" class="label" data-text="salaryGrossLabel">Monthly gross salary (RM)</label>
+            <div class="input-box">
+              <span class="prefix" dir="ltr">RM</span>
+              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="50" size="1" value="5500" dir="ltr">
+            </div>
+            <div class="preset-row" role="group" aria-label="Quick salary presets">
+              <button type="button" class="preset-btn" data-preset="3000" dir="ltr">3,000</button>
+              <button type="button" class="preset-btn" data-preset="5000" dir="ltr">5,000</button>
+              <button type="button" class="preset-btn" data-preset="6000" dir="ltr">6,000</button>
+              <button type="button" class="preset-btn" data-preset="8000" dir="ltr">8,000</button>
+              <button type="button" class="preset-btn" data-preset="12000" dir="ltr">12,000</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="profileSelect" class="label" data-text="profileLabel">Employee category (KWSP / PERKESO)</label>
+            <select id="profileSelect">
+              <option value="citizen_u60" data-text="profileCitizenU60">Malaysian / PR (&lt; 60 yrs)</option>
+              <option value="citizen_60plus" data-text="profileCitizen60Plus">Malaysian / PR (≥ 60 yrs)</option>
+              <option value="foreign" data-text="profileForeign">Non-Citizen (Foreign Worker)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="pcbCatSelect" class="label" data-text="pcbCatLabel">LHDN PCB marital category</label>
+            <select id="pcbCatSelect">
+              <option value="cat1" data-text="pcbCat1">Cat 1 · Single</option>
+              <option value="cat2" data-text="pcbCat2">Cat 2 · Married (Spouse not working)</option>
+              <option value="cat3" data-text="pcbCat3">Cat 3 · Married (Spouse working)</option>
+            </select>
+          </div>
+
+          <details id="advancedBox" class="adv-box">
+            <summary data-text="advSummary">Tax reliefs &amp; residency exceptions (optional)</summary>
+            <div class="adv-grid">
+              <div class="field-group">
+                <label for="childrenInput" class="label" data-text="childrenLabel">Children (RM 2,000 relief each)</label>
+                <div class="input-box">
+                  <input id="childrenInput" type="number" inputmode="numeric" min="0" max="10" step="1" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="tp1Input" class="label" data-text="tp1Label">Extra annual TP1 reliefs (RM/yr)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="100" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="zakatInput" class="label" data-text="zakatLabel">Monthly Zakat / Fitrah (RM/mo)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="10" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="residencySelect" class="label" data-text="residencyLabel">Tax residency status</label>
+                <select id="residencySelect">
+                  <option value="resident" data-text="resResident">Resident (≥ 182 days · Progressive)</option>
+                  <option value="nonresident" data-text="resNonResident">Non-Resident (30% flat tax)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-grid">
+            <button id="sampleBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h7"/>
+                <path d="M17 14l2 2 3-4"/>
+              </svg>
+              <span data-text="loadSample">Sample · 5.5k</span>
+            </button>
+            <button id="resetBtn" type="button" class="btn-ghost-danger">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-text="reset">Reset</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copySummary">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6"/>
+                <rect x="3" y="9" width="18" height="8" rx="2"/>
+                <path d="M6 14h12v7H6z"/>
+              </svg>
+              <span data-text="printSlip">Print A4 slip</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelPayslip" class="panel" aria-labelledby="tabPayslip">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabel" class="label" data-text="heroNetLabel">Estimated Monthly Net Pay</span>
+            <span id="takeHomePill" class="status-pill num" dir="ltr">85.6% take-home</span>
+          </div>
+          <div class="hero-metric">
+            <output id="heroOutput" class="num" dir="ltr">RM 4,707.55</output>
+          </div>
+          <p id="heroSub" class="hero-sub num" dir="ltr"></p>
+
+          <div class="split-bar" aria-hidden="true">
+            <div id="barNet" class="seg-net"></div>
+            <div id="barEpf" class="seg-epf"></div>
+            <div id="barSocso" class="seg-socso"></div>
+            <div id="barPcb" class="seg-pcb"></div>
+          </div>
+          <div class="bar-legend num">
+            <span><i class="dot dot-net"></i><span data-text="barNet">Net Pay</span></span>
+            <span><i class="dot dot-epf"></i><span data-text="barEpf">EPF</span></span>
+            <span><i class="dot dot-socso"></i><span data-text="barSocsoEis">SOCSO/EIS</span></span>
+            <span><i class="dot dot-pcb"></i><span data-text="barPcb">PCB Tax</span></span>
+          </div>
+        </div>
+
+        <article id="payslipSheet" class="card slip-card" aria-label="Payslip breakdown">
+          <div class="print-head">
+            <strong data-text="slipHeading">MONTHLY PAYROLL &amp; STATUTORY ESTIMATE</strong>
+            <span data-text="slipSub">Malaysia 2025–2026 · KWSP / PERKESO / LHDN</span>
+          </div>
+
+          <table class="slip-table">
+            <thead>
+              <tr>
+                <th data-text="colItem">Component</th>
+                <th data-text="colRate">Basis / Rate</th>
+                <th class="num-col" data-text="colAmount">Monthly (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-strong">
+                <td data-text="rowGross">Gross Salary</td>
+                <td id="rateGross" class="muted-cell">100%</td>
+                <td id="valGross" class="num-col num" dir="ltr">5,500.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEe">EPF (KWSP) · Employee</td>
+                <td id="rateEpfEe" class="muted-cell">11%</td>
+                <td id="valEpfEe" class="num-col num" dir="ltr">−605.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEe">SOCSO (PERKESO) · Employee</td>
+                <td id="rateSocsoEe" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEe" class="num-col num" dir="ltr">−27.25</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEe">EIS (SIP) · Employee</td>
+                <td id="rateEisEe" class="muted-cell">0.2%</td>
+                <td id="valEisEe" class="num-col num" dir="ltr">−10.90</td>
+              </tr>
+              <tr>
+                <td data-text="rowPcb">PCB / MTD Income Tax (LHDN)</td>
+                <td id="ratePcb" class="muted-cell">YA 2025–2026</td>
+                <td id="valPcb" class="num-col num" dir="ltr">−149.30</td>
+              </tr>
+              <tr class="row-net">
+                <td data-text="rowNet">Net Take-Home Pay</td>
+                <td id="rateNet" class="muted-cell">85.6%</td>
+                <td id="valNet" class="num-col num" dir="ltr">4,707.55</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secEmployer">Employer Statutory Contributions</th>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEr">EPF (KWSP) · Employer</td>
+                <td id="rateEpfEr" class="muted-cell">12%</td>
+                <td id="valEpfEr" class="num-col num" dir="ltr">660.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEr">SOCSO (PERKESO) · Employer</td>
+                <td id="rateSocsoEr" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEr" class="num-col num" dir="ltr">95.40</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEr">EIS (SIP) · Employer</td>
+                <td id="rateEisEr" class="muted-cell">0.2%</td>
+                <td id="valEisEr" class="num-col num" dir="ltr">10.90</td>
+              </tr>
+              <tr class="row-total">
+                <td data-text="rowEmployerCost">Total Employer Cost</td>
+                <td id="rateEmployerCost" class="muted-cell"></td>
+                <td id="valEmployerCost" class="num-col num" dir="ltr">6,266.30</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secAnnual">Annualized PCB Tax Basis (YA 2025–2026)</th>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualGross">Annualized gross</td>
+                <td class="muted-cell">× 12</td>
+                <td id="valAnnualGross" class="num-col num" dir="ltr">66,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualReliefs">Total tax reliefs</td>
+                <td class="muted-cell"></td>
+                <td id="valAnnualReliefs" class="num-col num" dir="ltr">13,350.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowChargeable">Chargeable income</td>
+                <td class="muted-cell"></td>
+                <td id="valChargeable" class="num-col num" dir="ltr">52,650.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowMarginal">Marginal / Effective rate</td>
+                <td class="muted-cell"></td>
+                <td id="valMarginal" class="num-col num" dir="ltr">11% / 2.71%</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <p id="disclaimerBox" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+      <h2 id="guide" data-text="help">Help &amp; Statutory Guide</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
     <div class="lang-row">
@@ -47,6 +309,19 @@
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Malaysia 2025–2026 Statutory Rules</h3>
+      <p data-text="rulesEpfNote"></p>
+      <p data-text="rulesSocsoNote"></p>
+      <p data-text="rulesPcbNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -77,6 +352,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undo" hidden>Undo</button>
+  </div>
 </body>
 </html>
