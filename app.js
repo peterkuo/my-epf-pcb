@@ -151,6 +151,51 @@ function render() {
   el('dirNetBtn').setAttribute('aria-pressed', String(isReverse));
   el('salaryLabel').textContent = isReverse ? t.salaryTargetLabel : t.salaryGrossLabel;
 
+  const limits = {
+  "salaryInput": [
+    0,
+    1000000,
+    2
+  ],
+  "childrenInput": [
+    0,
+    10,
+    0
+  ],
+  "tp1Input": [
+    0,
+    100000,
+    2
+  ],
+  "zakatInput": [
+    0,
+    50000,
+    2
+  ]
+};
+
+    let fieldError = '';
+    for (const [id, [min, max, digits]] of Object.entries(limits)) {
+      const input = el(id);
+      const value = input.value.trim().replace(',', '.');
+      const invalid = !input.disabled && (!/^\d+(?:\.\d+)?$/.test(value)
+        || (value.split('.')[1]?.length || 0) > digits || Number(value) < min || Number(value) > max);
+      input.setAttribute('aria-invalid', String(invalid));
+      if (invalid && !fieldError) {
+        const label = input.labels?.[0]?.textContent.trim() || id;
+        const hint = document.documentElement.lang.startsWith('en') ? 'Check' : 'Semak medan';
+        fieldError = hint + ' · ' + label + ' · ' + min + '–' + max + (digits ? ' · Δ ' + 10 ** -digits : ' · Δ 1');
+      }
+    }
+    const amountIssue = Boolean(fieldError || res.unreachable);
+  document.body.classList.toggle('amount-blocked', amountIssue);
+  el('amountError').hidden = !amountIssue;
+  for (const button of document.querySelectorAll('#copySummary,#copyBtn,#copySummaryBtn,#exportCsv,#exportCsvBtn,#printBtn,#tabPayslip,#tabSchedule,#tabBreakdown')) button.disabled = amountIssue;
+  if (amountIssue) {
+    el('amountError').textContent = fieldError || (document.documentElement.lang.startsWith('ms') ? "Semak amaun. Sasaran tidak dapat dicapai dengan gaji kasar sehingga RM 1,000,000 sebulan." : "Check the amount. Target unavailable within the RM 1,000,000 monthly gross limit.");
+    for (const item of document.querySelectorAll('#heroOutput,#mhValue,#mNet,#valNet,#grossMonthlyOut,#netMonthly')) item.textContent = '—';
+    return;
+  }
   el('heroLabel').textContent = isReverse ? t.heroGrossLabel : t.heroNetLabel;
   el('heroOutput').textContent = isReverse ? formatRm(res.grossSen) : formatRm(res.netSen);
   el('takeHomePill').textContent = fmt(t.takeHomePill, { pct: res.takeHomePct.toFixed(1) });

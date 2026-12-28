@@ -307,6 +307,9 @@ function calculateGrossToNet(grossSen, cfg) {
 }
 
 function solveGrossForTargetNet(targetNetSen, cfg) {
+  if (targetNetSen > MAX_MONTHLY_SEN || calculateGrossToNet(MAX_MONTHLY_SEN, cfg).netSen < targetNetSen) {
+    return {unreachable:true};
+  }
   const target = clampSen(targetNetSen, 0);
   if (target === 0) return calculateGrossToNet(0, cfg);
 
@@ -327,11 +330,12 @@ function solveGrossForTargetNet(targetNetSen, cfg) {
       lo = mid + 1;
     }
   }
-  return best;
+  return best.netSen >= target ? best : {unreachable:true};
 }
 
 function evaluatePayroll(input) {
   const cfg = normalizeConfig(input);
+  if (input?.amountSen > MAX_MONTHLY_SEN) return {config:cfg,unreachable:true};
   const result = cfg.dir === 'netToGross'
     ? solveGrossForTargetNet(cfg.amountSen, cfg)
     : calculateGrossToNet(cfg.amountSen, cfg);

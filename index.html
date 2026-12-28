@@ -74,8 +74,9 @@
             <label id="salaryLabel" for="salaryInput" class="label" data-text="salaryGrossLabel">Monthly gross salary (RM)</label>
             <div class="input-box">
               <span class="prefix" dir="ltr">RM</span>
-              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="50" size="1" value="5500" dir="ltr">
+              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" size="1" value="5500" dir="ltr">
             </div>
+            <div id="amountError" class="amount-error" role="alert" hidden></div>
             <div class="preset-row" role="group" aria-label="Quick salary presets">
               <button type="button" class="preset-btn" data-preset="3000" dir="ltr">3,000</button>
               <button type="button" class="preset-btn" data-preset="5000" dir="ltr">5,000</button>
@@ -116,14 +117,14 @@
                 <label for="tp1Input" class="label" data-text="tp1Label">Extra annual TP1 reliefs (RM/yr)</label>
                 <div class="input-box">
                   <span class="prefix" dir="ltr">RM</span>
-                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="100" size="1" value="0" dir="ltr">
+                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="0.01" size="1" value="0" dir="ltr">
                 </div>
               </div>
               <div class="field-group">
                 <label for="zakatInput" class="label" data-text="zakatLabel">Monthly Zakat / Fitrah (RM/mo)</label>
                 <div class="input-box">
                   <span class="prefix" dir="ltr">RM</span>
-                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="10" size="1" value="0" dir="ltr">
+                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="0.01" size="1" value="0" dir="ltr">
                 </div>
               </div>
               <div class="field-group">

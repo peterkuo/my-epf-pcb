@@ -1,5 +1,7 @@
 # MY EPF & PCB Net Salary
 
+[Open the app](https://peterkuo.github.io/my-epf-pcb/)
+
 Offline Malaysia monthly net salary, statutory deduction, and employer cost calculator covering **KWSP EPF**, **PERKESO SOCSO**, **EIS (SIP)**, and **LHDN PCB / MTD** (2025–2026 rates). Supports **Gross → Net** and **Target Net → Gross** calculation in Bahasa Melayu (`ms`) and English (`en`), with printable A4 payslip breakdown.
 
 > **Beta · Malaysia (`MY`) Region-Specific Tool** — Calculations run 100% locally on your device for reference estimation only and do not constitute official tax, legal, or payroll advice.

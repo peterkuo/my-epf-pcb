@@ -733,6 +733,14 @@ footer a, summary { color: var(--accent); }
     scroll-behavior: auto !important;
   }
 }
+
+body.amount-blocked :is(#mobileSummaryBar,#panelPayslip) { display: none !important }
+.amount-error { font-size: .9rem; line-height: 1.45; background: #fff1d5; color: #733607; padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere }
+@media print { [hidden] { display: none !important; } }
+#salaryInput[aria-invalid="true"] { outline: 2px solid #a43c1a }
+input[aria-invalid="true"] { outline: 2px solid #a43c1a }
+#advancedBox > summary::after { content: " ▾" }
+#advancedBox[open] > summary::after { content: " ▴" }
 </style>
 </head>
 <body>
@@ -785,8 +793,9 @@ footer a, summary { color: var(--accent); }
             <label id="salaryLabel" for="salaryInput" class="label" data-text="salaryGrossLabel">Monthly gross salary (RM)</label>
             <div class="input-box">
               <span class="prefix" dir="ltr">RM</span>
-              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="50" size="1" value="5500" dir="ltr">
+              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" size="1" value="5500" dir="ltr">
             </div>
+            <div id="amountError" class="amount-error" role="alert" hidden></div>
             <div class="preset-row" role="group" aria-label="Quick salary presets">
               <button type="button" class="preset-btn" data-preset="3000" dir="ltr">3,000</button>
               <button type="button" class="preset-btn" data-preset="5000" dir="ltr">5,000</button>
@@ -827,14 +836,14 @@ footer a, summary { color: var(--accent); }
                 <label for="tp1Input" class="label" data-text="tp1Label">Extra annual TP1 reliefs (RM/yr)</label>
                 <div class="input-box">
                   <span class="prefix" dir="ltr">RM</span>
-                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="100" size="1" value="0" dir="ltr">
+                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="0.01" size="1" value="0" dir="ltr">
                 </div>
               </div>
               <div class="field-group">
                 <label for="zakatInput" class="label" data-text="zakatLabel">Monthly Zakat / Fitrah (RM/mo)</label>
                 <div class="input-box">
                   <span class="prefix" dir="ltr">RM</span>
-                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="10" size="1" value="0" dir="ltr">
+                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="0.01" size="1" value="0" dir="ltr">
                 </div>
               </div>
               <div class="field-group">
@@ -1069,7 +1078,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" data-text="undo" hidden>Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1638,6 +1647,9 @@ function calculateGrossToNet(grossSen, cfg) {
 }
 
 function solveGrossForTargetNet(targetNetSen, cfg) {
+  if (targetNetSen > MAX_MONTHLY_SEN || calculateGrossToNet(MAX_MONTHLY_SEN, cfg).netSen < targetNetSen) {
+    return {unreachable:true};
+  }
   const target = clampSen(targetNetSen, 0);
   if (target === 0) return calculateGrossToNet(0, cfg);
 
@@ -1658,11 +1670,12 @@ function solveGrossForTargetNet(targetNetSen, cfg) {
       lo = mid + 1;
     }
   }
-  return best;
+  return best.netSen >= target ? best : {unreachable:true};
 }
 
 function evaluatePayroll(input) {
   const cfg = normalizeConfig(input);
+  if (input?.amountSen > MAX_MONTHLY_SEN) return {config:cfg,unreachable:true};
   const result = cfg.dir === 'netToGross'
     ? solveGrossForTargetNet(cfg.amountSen, cfg)
     : calculateGrossToNet(cfg.amountSen, cfg);
@@ -1846,6 +1859,51 @@ function render() {
   el('dirNetBtn').setAttribute('aria-pressed', String(isReverse));
   el('salaryLabel').textContent = isReverse ? t.salaryTargetLabel : t.salaryGrossLabel;
 
+  const limits = {
+  "salaryInput": [
+    0,
+    1000000,
+    2
+  ],
+  "childrenInput": [
+    0,
+    10,
+    0
+  ],
+  "tp1Input": [
+    0,
+    100000,
+    2
+  ],
+  "zakatInput": [
+    0,
+    50000,
+    2
+  ]
+};
+
+    let fieldError = '';
+    for (const [id, [min, max, digits]] of Object.entries(limits)) {
+      const input = el(id);
+      const value = input.value.trim().replace(',', '.');
+      const invalid = !input.disabled && (!/^\d+(?:\.\d+)?$/.test(value)
+        || (value.split('.')[1]?.length || 0) > digits || Number(value) < min || Number(value) > max);
+      input.setAttribute('aria-invalid', String(invalid));
+      if (invalid && !fieldError) {
+        const label = input.labels?.[0]?.textContent.trim() || id;
+        const hint = document.documentElement.lang.startsWith('en') ? 'Check' : 'Semak medan';
+        fieldError = hint + ' · ' + label + ' · ' + min + '–' + max + (digits ? ' · Δ ' + 10 ** -digits : ' · Δ 1');
+      }
+    }
+    const amountIssue = Boolean(fieldError || res.unreachable);
+  document.body.classList.toggle('amount-blocked', amountIssue);
+  el('amountError').hidden = !amountIssue;
+  for (const button of document.querySelectorAll('#copySummary,#copyBtn,#copySummaryBtn,#exportCsv,#exportCsvBtn,#printBtn,#tabPayslip,#tabSchedule,#tabBreakdown')) button.disabled = amountIssue;
+  if (amountIssue) {
+    el('amountError').textContent = fieldError || (document.documentElement.lang.startsWith('ms') ? "Semak amaun. Sasaran tidak dapat dicapai dengan gaji kasar sehingga RM 1,000,000 sebulan." : "Check the amount. Target unavailable within the RM 1,000,000 monthly gross limit.");
+    for (const item of document.querySelectorAll('#heroOutput,#mhValue,#mNet,#valNet,#grossMonthlyOut,#netMonthly')) item.textContent = '—';
+    return;
+  }
   el('heroLabel').textContent = isReverse ? t.heroGrossLabel : t.heroNetLabel;
   el('heroOutput').textContent = isReverse ? formatRm(res.grossSen) : formatRm(res.netSen);
   el('takeHomePill').textContent = fmt(t.takeHomePill, { pct: res.takeHomePct.toFixed(1) });

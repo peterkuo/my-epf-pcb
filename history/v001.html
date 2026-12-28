@@ -1,0 +1,2127 @@
+<!doctype html>
+<html lang="en" data-region="MY">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Malaysia EPF (KWSP), PERKESO SOCSO, EIS &amp; LHDN PCB monthly net salary and employer cost offline calculator (2025–2026 rates).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MY EPF &amp; PCB Net Salary">
+  <meta property="og:description" content="Calculate Malaysia KWSP EPF, PERKESO SOCSO, EIS, and LHDN PCB monthly deductions and net take-home pay offline.">
+  <title>MY EPF &amp; PCB Net Salary</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #243028;
+  --ink-muted: #556359;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --epf: #4c7c66;
+  --socso: #b98a3b;
+  --pcb: #a34d3e;
+  --warn: #855612;
+  --warn-bg: #fbf1dc;
+  --warn-line: #e4cb96;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --line: #dad8cd;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 24px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(20px, 3svh, 36px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 12px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 20px; }
+}
+
+* { box-sizing: border-box; }
+
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 70rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  user-select: text;
+  -webkit-user-select: text;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.ico {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+
+.mobile-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #c9dcd1;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mobile-summary-cta {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 960px) {
+  .tabs, .mobile-summary-bar { display: none; }
+  .workspace {
+    grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-content: start;
+  }
+  #panelInput {
+    position: sticky;
+    top: 14px;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  min-width: 0;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.seg-btn {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  min-height: 46px;
+  gap: 8px;
+}
+
+.input-box:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.prefix {
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.input-box input {
+  width: 0;
+  flex: 1 1 0%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+select {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border-color: var(--line);
+  font-size: 0.94rem;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  flex: 1 1 auto;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-alt);
+  border-radius: 10px;
+}
+
+.adv-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  background: var(--bg);
+}
+
+.adv-box summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-grid button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.btn-ghost-danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--danger);
+}
+
+.hero-card {
+  gap: 8px;
+}
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-metric output {
+  display: block;
+  font-size: clamp(1.9rem, 4.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.split-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-top: 2px;
+}
+
+.seg-net { background: var(--accent); transition: width 0.2s ease; }
+.seg-epf { background: var(--epf); transition: width 0.2s ease; }
+.seg-socso { background: var(--socso); transition: width 0.2s ease; }
+.seg-pcb { background: var(--pcb); transition: width 0.2s ease; }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.bar-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-net { background: var(--accent); }
+.dot-epf { background: var(--epf); }
+.dot-socso { background: var(--socso); }
+.dot-pcb { background: var(--pcb); }
+
+.slip-card {
+  padding: 14px 16px;
+}
+
+.print-head {
+  display: none;
+}
+
+.slip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.slip-table th,
+.slip-table td {
+  padding: 3.5px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.slip-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+.slip-table .num-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.slip-table .muted-cell {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.row-strong td { font-weight: 700; }
+
+.row-net td {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-top: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.sec-row th {
+  padding-top: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.row-total td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink-muted);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  padding: 0 4px;
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d; }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+dialog h2 { margin: 0; font-size: 1.15rem; }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 0.96rem; }
+dialog p { margin: 0.25rem 0; font-size: 0.9rem; line-height: 1.5; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.85rem;
+}
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; }
+
+#share { display: block; width: 100%; margin-top: 0.75rem; background: var(--line); }
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; }
+
+.help-section { margin-top: 0.8rem; }
+
+footer { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 0.9rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; margin-top: 0.75rem; padding: 8px 12px; border-radius: 10px; background: var(--line); }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; background: var(--line); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 25rem);
+  box-shadow: 0 6px 20px #00000033;
+  align-items: center;
+  gap: 10px;
+}
+#toast:popover-open, #toast.show { display: flex; }
+#undoBtn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    gap: 8px;
+  }
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .title-row strong {
+    font-size: 0.98rem;
+  }
+  .ver-wrap {
+    font-size: 0.74rem;
+    line-height: 1.2;
+  }
+  .card {
+    padding: 13px;
+    gap: 11px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body {
+    background: #fff;
+    color: #000;
+    padding: 0;
+    display: block;
+  }
+  main { width: 100%; max-width: none; gap: 10px; }
+  .topbar, .tabs, .mobile-summary-bar, #panelInput, .review-banner, #toast, dialog {
+    display: none !important;
+  }
+  .workspace { display: block; }
+  #panelPayslip {
+    display: block !important;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .hero-card {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 12px;
+  }
+  .slip-card {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #222;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  .print-head span { font-size: 0.8rem; color: #444; }
+  .disclaimer { margin-top: 8px; font-size: 0.76rem; color: #333; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">MY EPF &amp; PCB Net Salary</strong>
+          <span class="region-badge" data-text="regionBadge">MY Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Statutory Guide" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <circle cx="12" cy="17" r="0.8"/>
+      </svg>
+      <span data-text="lawReviewWarning"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabInput" type="button" role="tab" aria-selected="true" aria-controls="panelInput" data-text="tabInput">Salary &amp; Profile</button>
+      <button id="tabPayslip" type="button" role="tab" aria-selected="false" aria-controls="panelPayslip" data-text="tabPayslip">Net Pay &amp; Slip</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInput" class="panel is-active" aria-labelledby="tabInput">
+        <button id="mobileSummaryBar" type="button" class="mobile-summary-bar">
+          <span id="mobileSummaryText" class="num">Net Pay: RM 4,707.55 (85.6%)</span>
+          <span class="mobile-summary-cta" data-text="mobileStripCta">Slip →</span>
+        </button>
+        <div class="card controls-card">
+          <div class="field-group">
+            <span class="label" data-text="dirLabel">Calculation direction</span>
+            <div class="seg-row" role="group" aria-label="Calculation direction">
+              <button id="dirGrossBtn" type="button" class="seg-btn" aria-pressed="true" data-text="dirGrossToNet">Gross → Net</button>
+              <button id="dirNetBtn" type="button" class="seg-btn" aria-pressed="false" data-text="dirNetToGross">Target Net → Gross</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label id="salaryLabel" for="salaryInput" class="label" data-text="salaryGrossLabel">Monthly gross salary (RM)</label>
+            <div class="input-box">
+              <span class="prefix" dir="ltr">RM</span>
+              <input id="salaryInput" type="number" inputmode="decimal" min="0" max="1000000" step="50" size="1" value="5500" dir="ltr">
+            </div>
+            <div class="preset-row" role="group" aria-label="Quick salary presets">
+              <button type="button" class="preset-btn" data-preset="3000" dir="ltr">3,000</button>
+              <button type="button" class="preset-btn" data-preset="5000" dir="ltr">5,000</button>
+              <button type="button" class="preset-btn" data-preset="6000" dir="ltr">6,000</button>
+              <button type="button" class="preset-btn" data-preset="8000" dir="ltr">8,000</button>
+              <button type="button" class="preset-btn" data-preset="12000" dir="ltr">12,000</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="profileSelect" class="label" data-text="profileLabel">Employee category (KWSP / PERKESO)</label>
+            <select id="profileSelect">
+              <option value="citizen_u60" data-text="profileCitizenU60">Malaysian / PR (&lt; 60 yrs)</option>
+              <option value="citizen_60plus" data-text="profileCitizen60Plus">Malaysian / PR (≥ 60 yrs)</option>
+              <option value="foreign" data-text="profileForeign">Non-Citizen (Foreign Worker)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="pcbCatSelect" class="label" data-text="pcbCatLabel">LHDN PCB marital category</label>
+            <select id="pcbCatSelect">
+              <option value="cat1" data-text="pcbCat1">Cat 1 · Single</option>
+              <option value="cat2" data-text="pcbCat2">Cat 2 · Married (Spouse not working)</option>
+              <option value="cat3" data-text="pcbCat3">Cat 3 · Married (Spouse working)</option>
+            </select>
+          </div>
+
+          <details id="advancedBox" class="adv-box">
+            <summary data-text="advSummary">Tax reliefs &amp; residency exceptions (optional)</summary>
+            <div class="adv-grid">
+              <div class="field-group">
+                <label for="childrenInput" class="label" data-text="childrenLabel">Children (RM 2,000 relief each)</label>
+                <div class="input-box">
+                  <input id="childrenInput" type="number" inputmode="numeric" min="0" max="10" step="1" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="tp1Input" class="label" data-text="tp1Label">Extra annual TP1 reliefs (RM/yr)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="tp1Input" type="number" inputmode="decimal" min="0" max="100000" step="100" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="zakatInput" class="label" data-text="zakatLabel">Monthly Zakat / Fitrah (RM/mo)</label>
+                <div class="input-box">
+                  <span class="prefix" dir="ltr">RM</span>
+                  <input id="zakatInput" type="number" inputmode="decimal" min="0" max="50000" step="10" size="1" value="0" dir="ltr">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="residencySelect" class="label" data-text="residencyLabel">Tax residency status</label>
+                <select id="residencySelect">
+                  <option value="resident" data-text="resResident">Resident (≥ 182 days · Progressive)</option>
+                  <option value="nonresident" data-text="resNonResident">Non-Resident (30% flat tax)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-grid">
+            <button id="sampleBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h7"/>
+                <path d="M17 14l2 2 3-4"/>
+              </svg>
+              <span data-text="loadSample">Sample · 5.5k</span>
+            </button>
+            <button id="resetBtn" type="button" class="btn-ghost-danger">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-text="reset">Reset</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copySummary">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6"/>
+                <rect x="3" y="9" width="18" height="8" rx="2"/>
+                <path d="M6 14h12v7H6z"/>
+              </svg>
+              <span data-text="printSlip">Print A4 slip</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelPayslip" class="panel" aria-labelledby="tabPayslip">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabel" class="label" data-text="heroNetLabel">Estimated Monthly Net Pay</span>
+            <span id="takeHomePill" class="status-pill num" dir="ltr">85.6% take-home</span>
+          </div>
+          <div class="hero-metric">
+            <output id="heroOutput" class="num" dir="ltr">RM 4,707.55</output>
+          </div>
+          <p id="heroSub" class="hero-sub num" dir="ltr"></p>
+
+          <div class="split-bar" aria-hidden="true">
+            <div id="barNet" class="seg-net"></div>
+            <div id="barEpf" class="seg-epf"></div>
+            <div id="barSocso" class="seg-socso"></div>
+            <div id="barPcb" class="seg-pcb"></div>
+          </div>
+          <div class="bar-legend num">
+            <span><i class="dot dot-net"></i><span data-text="barNet">Net Pay</span></span>
+            <span><i class="dot dot-epf"></i><span data-text="barEpf">EPF</span></span>
+            <span><i class="dot dot-socso"></i><span data-text="barSocsoEis">SOCSO/EIS</span></span>
+            <span><i class="dot dot-pcb"></i><span data-text="barPcb">PCB Tax</span></span>
+          </div>
+        </div>
+
+        <article id="payslipSheet" class="card slip-card" aria-label="Payslip breakdown">
+          <div class="print-head">
+            <strong data-text="slipHeading">MONTHLY PAYROLL &amp; STATUTORY ESTIMATE</strong>
+            <span data-text="slipSub">Malaysia 2025–2026 · KWSP / PERKESO / LHDN</span>
+          </div>
+
+          <table class="slip-table">
+            <thead>
+              <tr>
+                <th data-text="colItem">Component</th>
+                <th data-text="colRate">Basis / Rate</th>
+                <th class="num-col" data-text="colAmount">Monthly (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-strong">
+                <td data-text="rowGross">Gross Salary</td>
+                <td id="rateGross" class="muted-cell">100%</td>
+                <td id="valGross" class="num-col num" dir="ltr">5,500.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEe">EPF (KWSP) · Employee</td>
+                <td id="rateEpfEe" class="muted-cell">11%</td>
+                <td id="valEpfEe" class="num-col num" dir="ltr">−605.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEe">SOCSO (PERKESO) · Employee</td>
+                <td id="rateSocsoEe" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEe" class="num-col num" dir="ltr">−27.25</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEe">EIS (SIP) · Employee</td>
+                <td id="rateEisEe" class="muted-cell">0.2%</td>
+                <td id="valEisEe" class="num-col num" dir="ltr">−10.90</td>
+              </tr>
+              <tr>
+                <td data-text="rowPcb">PCB / MTD Income Tax (LHDN)</td>
+                <td id="ratePcb" class="muted-cell">YA 2025–2026</td>
+                <td id="valPcb" class="num-col num" dir="ltr">−149.30</td>
+              </tr>
+              <tr class="row-net">
+                <td data-text="rowNet">Net Take-Home Pay</td>
+                <td id="rateNet" class="muted-cell">85.6%</td>
+                <td id="valNet" class="num-col num" dir="ltr">4,707.55</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secEmployer">Employer Statutory Contributions</th>
+              </tr>
+              <tr>
+                <td data-text="rowEpfEr">EPF (KWSP) · Employer</td>
+                <td id="rateEpfEr" class="muted-cell">12%</td>
+                <td id="valEpfEr" class="num-col num" dir="ltr">660.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocsoEr">SOCSO (PERKESO) · Employer</td>
+                <td id="rateSocsoEr" class="muted-cell">Cat 1</td>
+                <td id="valSocsoEr" class="num-col num" dir="ltr">95.40</td>
+              </tr>
+              <tr>
+                <td data-text="rowEisEr">EIS (SIP) · Employer</td>
+                <td id="rateEisEr" class="muted-cell">0.2%</td>
+                <td id="valEisEr" class="num-col num" dir="ltr">10.90</td>
+              </tr>
+              <tr class="row-total">
+                <td data-text="rowEmployerCost">Total Employer Cost</td>
+                <td id="rateEmployerCost" class="muted-cell"></td>
+                <td id="valEmployerCost" class="num-col num" dir="ltr">6,266.30</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="sec-row">
+                <th colspan="3" data-text="secAnnual">Annualized PCB Tax Basis (YA 2025–2026)</th>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualGross">Annualized gross</td>
+                <td class="muted-cell">× 12</td>
+                <td id="valAnnualGross" class="num-col num" dir="ltr">66,000.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowAnnualReliefs">Total tax reliefs</td>
+                <td class="muted-cell"></td>
+                <td id="valAnnualReliefs" class="num-col num" dir="ltr">13,350.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowChargeable">Chargeable income</td>
+                <td class="muted-cell"></td>
+                <td id="valChargeable" class="num-col num" dir="ltr">52,650.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowMarginal">Marginal / Effective rate</td>
+                <td class="muted-cell"></td>
+                <td id="valMarginal" class="num-col num" dir="ltr">11% / 2.71%</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <p id="disclaimerBox" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Statutory Guide</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Malaysia 2025–2026 Statutory Rules</h3>
+      <p data-text="rulesEpfNote"></p>
+      <p data-text="rulesSocsoNote"></p>
+      <p data-text="rulesPcbNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=my-epf-pcb&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undo" hidden>Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A)-class Malaysia-specific app (Beta): UI supports Bahasa Melayu (ms) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "MY EPF & PCB Net Salary",
+    "regionBadge": "MY Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Statutory Guide",
+    "close": "Close",
+    "lawReviewWarning": "Statutory review date (2027-01-01) has passed. Verify latest KWSP, PERKESO & LHDN announcements; calculations remain open for reference.",
+    "tabInput": "Salary & Profile",
+    "tabPayslip": "Net Pay & Slip",
+    "heroNetLabel": "Estimated Monthly Net Pay",
+    "heroGrossLabel": "Required Gross Salary",
+    "heroTargetSub": "Target net {target} → actual net {actual}",
+    "heroEmployerSub": "Employer cost: {cost}/mo · Deductions: {ded}/mo",
+    "takeHomePill": "{pct}% take-home",
+    "barNet": "Net Pay",
+    "barEpf": "EPF",
+    "barSocsoEis": "SOCSO/EIS",
+    "barPcb": "PCB Tax",
+    "dirLabel": "Calculation direction",
+    "dirGrossToNet": "Gross → Net",
+    "dirNetToGross": "Target Net → Gross",
+    "salaryGrossLabel": "Monthly gross salary (RM)",
+    "salaryTargetLabel": "Target monthly net pay (RM)",
+    "profileLabel": "Employee category (KWSP / PERKESO)",
+    "profileCitizenU60": "Malaysian / PR (< 60 yrs)",
+    "profileCitizen60Plus": "Malaysian / PR (≥ 60 yrs)",
+    "profileForeign": "Non-Citizen (Foreign Worker)",
+    "pcbCatLabel": "LHDN PCB marital category",
+    "pcbCat1": "Cat 1 · Single",
+    "pcbCat2": "Cat 2 · Married (Spouse not working)",
+    "pcbCat3": "Cat 3 · Married (Spouse working)",
+    "advSummary": "Tax reliefs & residency exceptions (optional)",
+    "childrenLabel": "Children (RM 2,000 relief each)",
+    "tp1Label": "Extra annual TP1 reliefs (RM/yr)",
+    "zakatLabel": "Monthly Zakat / Fitrah (RM/mo)",
+    "residencyLabel": "Tax residency status",
+    "resResident": "Resident (≥ 182 days · Progressive)",
+    "resNonResident": "Non-Resident (30% flat tax)",
+    "loadSample": "Sample · 5.5k",
+    "mobileStripNet": "Net Pay: {val} ({pct}%)",
+    "mobileStripGross": "Gross Needed: {val} ({pct}%)",
+    "mobileStripCta": "Slip →",
+    "reset": "Reset",
+    "copySummary": "Copy summary",
+    "printSlip": "Print A4 slip",
+    "slipHeading": "MONTHLY PAYROLL & STATUTORY ESTIMATE",
+    "slipSub": "Malaysia 2025–2026 · KWSP / PERKESO / LHDN",
+    "colItem": "Component",
+    "colRate": "Basis / Rate",
+    "colAmount": "Monthly (RM)",
+    "rowGross": "Gross Salary",
+    "rowEpfEe": "EPF (KWSP) · Employee",
+    "rowSocsoEe": "SOCSO (PERKESO) · Employee",
+    "rowEisEe": "EIS (SIP) · Employee",
+    "rowPcb": "PCB / MTD Income Tax (LHDN)",
+    "rowNet": "Net Take-Home Pay",
+    "secEmployer": "Employer Statutory Contributions",
+    "rowEpfEr": "EPF (KWSP) · Employer",
+    "rowSocsoEr": "SOCSO (PERKESO) · Employer",
+    "rowEisEr": "EIS (SIP) · Employer",
+    "rowEmployerCost": "Total Employer Cost",
+    "secAnnual": "Annualized PCB Tax Basis (YA 2025–2026)",
+    "rowAnnualGross": "Annualized gross",
+    "rowAnnualReliefs": "Total tax reliefs",
+    "rowChargeable": "Chargeable income",
+    "rowMarginal": "Marginal / Effective rate",
+    "rateEpfCliff": "{pct}% (≤ RM 5k: 13% ER, > RM 5k: 12% ER)",
+    "rateEpfFlat": "{pct}% statutory rate",
+    "rateSocsoCat1": "Cat 1 table (capped RM 6,000)",
+    "rateSocsoCat2": "Cat 2 injury only (capped RM 6,000)",
+    "rateEisOn": "0.2% (capped RM 6,000)",
+    "rateEisOff": "Exempt (≥ 60 / Non-citizen)",
+    "ratePcbRes": "YA 2025–2026 progressive (< RM 10 = RM 0)",
+    "ratePcbNonRes": "30% flat (Non-resident)",
+    "copied": "Payroll summary copied.",
+    "copyFallback": "Copy failed. Please select text from the slip.",
+    "resetDone": "Cleared to RM 0.00.",
+    "sampleLoaded": "Loaded RM 5,500.00 sample.",
+    "undo": "Undo",
+    "disclaimerShort": "Local estimate only (Malaysia 2025–2026 statutory rates: KWSP, PERKESO & LHDN). Not official tax, legal, or payroll advice.",
+    "rulesHeading": "Malaysia 2025–2026 Statutory Rules",
+    "rulesEpfNote": "KWSP EPF follows the Third Schedule (RM 20 steps up to RM 5,000, RM 100 steps to RM 20,000, rounded up to the next Ringgit). Citizen/PR < 60: 11% employee; employer is 13% for wages ≤ RM 5,000 and 12% above RM 5,000. Aged ≥ 60: 0% employee / 4% employer. Foreign worker: 2% employee / 2% employer.",
+    "rulesSocsoNote": "PERKESO SOCSO (Act 4) & EIS (Act 800) apply up to the RM 6,000 monthly wage ceiling (max Cat 1 SOCSO RM 29.75 EE / RM 104.15 ER; EIS RM 11.90 EE / RM 11.90 ER). Employees ≥ 60 and non-citizens contribute under Employment Injury only for SOCSO and are exempt from EIS.",
+    "rulesPcbNote": "LHDN PCB (MTD) uses YA 2025–2026 resident brackets (0%–30%), RM 9,000 individual relief, RM 4,000 spouse relief (Cat 2), RM 2,000/child, EPF relief capped at RM 4,000/yr, SOCSO+EIS relief capped at RM 350/yr, RM 400/RM 800 rebate for chargeable income ≤ RM 35,000, 1-to-1 Zakat rebate, and RM 10 minimum deduction.",
+    "regionHeading": "Applicable Region & Disclaimer",
+    "regionNotice": "Built specifically for Malaysia (MY) payroll estimation. Runs 100% locally in your browser with zero data upload. Results are for reference only and do not constitute official tax, legal, or payroll advice. Verify official submissions via KWSP i-Akaun, PERKESO ASSIST, and LHDN e-PCB Plus.",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "MY EPF & PCB Net Salary (2025–2026)\nGross Salary: RM {gross}\nEPF (EE): −RM {epfEe}\nSOCSO (EE): −RM {socsoEe}\nEIS (EE): −RM {eisEe}\nPCB Tax: −RM {pcb}\nNet Take-Home: RM {net} ({pct}%)\nEmployer Cost: RM {cost} (EPF RM {epfEr} + SOCSO RM {socsoEr} + EIS RM {eisEr})"
+  },
+  "ms": {
+    "name": "Bahasa Melayu",
+    "appTitle": "Gaji Bersih EPF & PCB",
+    "regionBadge": "MY Sahaja",
+    "language": "Bahasa",
+    "auto": "Automatik",
+    "help": "Bantuan & Panduan Berkanun",
+    "close": "Tutup",
+    "lawReviewWarning": "Tarikh semakan berkanun (2027-01-01) telah berlalu. Sila rujuk pengumuman terkini KWSP, PERKESO & LHDN; pengiraan kekal dibuka untuk rujukan.",
+    "tabInput": "Gaji & Profil",
+    "tabPayslip": "Gaji Bersih & Slip",
+    "heroNetLabel": "Anggaran Gaji Bersih Bulanan",
+    "heroGrossLabel": "Gaji Kasar Diperlukan",
+    "heroTargetSub": "Sasaran bersih {target} → bersih sebenar {actual}",
+    "heroEmployerSub": "Kos majikan: {cost}/bln · Potongan: {ded}/bln",
+    "takeHomePill": "{pct}% bawa pulang",
+    "barNet": "Gaji Bersih",
+    "barEpf": "KWSP",
+    "barSocsoEis": "PERKESO/SIP",
+    "barPcb": "PCB",
+    "dirLabel": "Arah pengiraan",
+    "dirGrossToNet": "Kasar → Bersih",
+    "dirNetToGross": "Sasaran Bersih → Kasar",
+    "salaryGrossLabel": "Gaji kasar bulanan (RM)",
+    "salaryTargetLabel": "Sasaran gaji bersih bulanan (RM)",
+    "profileLabel": "Kategori pekerja (KWSP / PERKESO)",
+    "profileCitizenU60": "Warganegara / PR (< 60 thn)",
+    "profileCitizen60Plus": "Warganegara / PR (≥ 60 thn)",
+    "profileForeign": "Bukan Warganegara (Pekerja Asing)",
+    "pcbCatLabel": "Kategori perkahwinan PCB LHDN",
+    "pcbCat1": "Kat 1 · Bujang",
+    "pcbCat2": "Kat 2 · Berkahwin (Pasangan tidak bekerja)",
+    "pcbCat3": "Kat 3 · Berkahwin (Pasangan bekerja)",
+    "advSummary": "Pelepasan cukai & pengecualian (pilihan)",
+    "childrenLabel": "Bilangan anak (pelepasan RM 2,000/anak)",
+    "tp1Label": "Pelepasan TP1 tambahan (RM/tahun)",
+    "zakatLabel": "Zakat / Fitrah bulanan (RM/bulan)",
+    "residencyLabel": "Status pemastautin cukai",
+    "resResident": "Pemastautin (≥ 182 hari · Progresif)",
+    "resNonResident": "Bukan Pemastautin (Kadar rata 30%)",
+    "loadSample": "Contoh · 5.5k",
+    "mobileStripNet": "Gaji Bersih: {val} ({pct}%)",
+    "mobileStripGross": "Gaji Kasar: {val} ({pct}%)",
+    "mobileStripCta": "Slip →",
+    "reset": "Set semula",
+    "copySummary": "Salin ringkasan",
+    "printSlip": "Cetak slip A4",
+    "slipHeading": "ANGGARAN SLIP GAJI & CARUMAN BERKANUN",
+    "slipSub": "Malaysia 2025–2026 · KWSP / PERKESO / LHDN",
+    "colItem": "Komponen",
+    "colRate": "Asas / Kadar",
+    "colAmount": "Bulanan (RM)",
+    "rowGross": "Gaji Kasar",
+    "rowEpfEe": "KWSP (EPF) · Pekerja",
+    "rowSocsoEe": "PERKESO (SOCSO) · Pekerja",
+    "rowEisEe": "SIP (EIS) · Pekerja",
+    "rowPcb": "Cukai Pendapatan PCB / MTD (LHDN)",
+    "rowNet": "Gaji Bersih Bawa Pulang",
+    "secEmployer": "Caruman Berkanun Majikan",
+    "rowEpfEr": "KWSP (EPF) · Majikan",
+    "rowSocsoEr": "PERKESO (SOCSO) · Majikan",
+    "rowEisEr": "SIP (EIS) · Majikan",
+    "rowEmployerCost": "Jumlah Kos Majikan",
+    "secAnnual": "Asas PCB Tahunan (TT 2025–2026)",
+    "rowAnnualGross": "Pendapatan kasar tahunan",
+    "rowAnnualReliefs": "Jumlah pelepasan cukai",
+    "rowChargeable": "Pendapatan bercukai",
+    "rowMarginal": "Kadar marginal / efektif",
+    "rateEpfCliff": "{pct}% (≤ RM 5k: 13% Majikan, > RM 5k: 12%)",
+    "rateEpfFlat": "Kadar berkanun {pct}%",
+    "rateSocsoCat1": "Jadual Kat 1 (had siling RM 6,000)",
+    "rateSocsoCat2": "Kat 2 bencana kerja shj (had RM 6,000)",
+    "rateEisOn": "0.2% (had siling RM 6,000)",
+    "rateEisOff": "Dikecualikan (≥ 60 / Bukan warganegara)",
+    "ratePcbRes": "Progresif TT 2025–2026 (< RM 10 = RM 0)",
+    "ratePcbNonRes": "Kadar rata 30% (Bukan pemastautin)",
+    "copied": "Ringkasan gaji disalin.",
+    "copyFallback": "Gagal disalin. Sila pilih teks daripada slip.",
+    "resetDone": "Ditetapkan semula ke RM 0.00.",
+    "sampleLoaded": "Contoh RM 5,500.00 dimuatkan.",
+    "undo": "Buat asal",
+    "disclaimerShort": "Anggaran setempat sahaja (kadar Malaysia 2025–2026: KWSP, PERKESO & LHDN). Bukan nasihat cukai, guaman, atau gaji rasmi.",
+    "rulesHeading": "Peraturan Berkanun Malaysia 2025–2026",
+    "rulesEpfNote": "Caruman KWSP mengikut Jadual Ketiga (selang RM 20 hingga RM 5,000, selang RM 100 hingga RM 20,000, dibundarkan ke atas ke Ringgit terdekat). Warganegara/PR < 60: pekerja 11%; majikan 13% bagi gaji ≤ RM 5,000 dan 12% melebihi RM 5,000. Umur ≥ 60: 0% pekerja / 4% majikan. Pekerja asing: 2% pekerja / 2% majikan.",
+    "rulesSocsoNote": "PERKESO (Akta 4) & SIP/EIS (Akta 800) tertakluk pada had siling gaji RM 6,000 sebulan (maks Kat 1 PERKESO RM 29.75 pekerja / RM 104.15 majikan; SIP RM 11.90 pekerja / RM 11.90 majikan). Pekerja ≥ 60 dan bukan warganegara hanya dilindungi skim Bencana Kerja dan dikecualikan SIP.",
+    "rulesPcbNote": "PCB LHDN menggunakan kadar pemastautin TT 2025–2026 (0%–30%), pelepasan individu RM 9,000, pasangan RM 4,000 (Kat 2), anak RM 2,000/orang, KWSP terhad RM 4,000/thn, PERKESO+SIP terhad RM 350/thn, rebat RM 400/RM 800 bagi pendapatan bercukai ≤ RM 35,000, rebat Zakat 1-untuk-1, dan potongan minimum RM 10.",
+    "regionHeading": "Wilayah Berkuat Kuasa & Penafian",
+    "regionNotice": "Direka khusus untuk anggaran penggajian Malaysia (MY). Berfungsi 100% secara setempat dalam pelayar anda tanpa muat naik data. Keputusan adalah untuk rujukan sahaja dan bukan nasihat cukai, undang-undang, atau penggajian rasmi. Sahkan pengiraan rasmi melalui i-Akaun KWSP, PERKESO ASSIST, dan LHDN e-PCB Plus.",
+    "share": "Kongsi",
+    "shareCopied": "Pautan disalin.",
+    "shareFailed": "Tidak dapat berkongsi atau menyalin pautan.",
+    "moreApps": "Lagi aplikasi oleh TaiOne ↗",
+    "moreAppsAria": "Lagi aplikasi oleh TaiOne (dibuka dalam tab baharu)",
+    "pastTitle": "Sejarah versi",
+    "pastCurrent": "Versi semasa",
+    "pastHint": "Buka versi tetap dalam tab baharu dengan tetapan berasingan, atau muat turun fail HTML. Aplikasi semasa anda kekal tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Muat turun",
+    "pastAll": "Tunjukkan semua versi",
+    "pastLoading": "Sedang memuatkan…",
+    "pastEmpty": "Tiada versi terdahulu tersedia.",
+    "pastUnavailable": "Sambung ke internet dan buka semula sejarah versi untuk mencuba lagi.",
+    "installApple": "Dalam Safari, ketik Kongsi → Tambah ke Skrin Utama → Tambah.",
+    "installAndroid": "Dalam Chrome, buka menu ⋮ dan pilih Pasang atau Tambah ke skrin utama. Ikut arahan.",
+    "download": "Muat turun HTML luar talian",
+    "browserUpdates": "Pelayar anda menyemak kemas kini apabila anda membuka halaman ini.",
+    "updates": "Untuk mengemas kini aplikasi yang dipasang ini, pilih “Semak kemas kini dan pasang”. Versi baharu berkuat kuasa apabila anda membukanya semula.",
+    "downloadHelp": "Simpan versi semasa sebagai fail HTML luar talian. Ini tidak mengemas kini aplikasi yang dipasang. Muat turun semula untuk versi lebih baharu.",
+    "fixedVersion": "Fail HTML tidak pernah mengemas kini dirinya sendiri, walaupun dalam talian. Muat turun semula untuk versi lebih baharu.",
+    "author": "TaiOne berbunyi seperti Taiwan. Jika alat kecil ini memudahkan hari anda, semoga ia membawa Taiwan lebih dekat di hati anda.",
+    "feedback": "Laporkan isu / cadangan / permintaan",
+    "checkUpdate": "Semak kemas kini dan pasang",
+    "checking": "Menyemak…",
+    "latest": "Sudah dikemas kini.",
+    "updated": "Kemas kini disimpan. Ia akan digunakan apabila anda membuka semula aplikasi.",
+    "updateFailed": "Kemas kini gagal. Cuba lagi apabila dalam talian.",
+    "summaryTemplate": "Gaji Bersih EPF & PCB Malaysia (2025–2026)\nGaji Kasar: RM {gross}\nKWSP (Pekerja): −RM {epfEe}\nPERKESO (Pekerja): −RM {socsoEe}\nSIP/EIS (Pekerja): −RM {eisEe}\nCukai PCB: −RM {pcb}\nGaji Bersih: RM {net} ({pct}%)\nKos Majikan: RM {cost} (KWSP RM {epfEr} + PERKESO RM {socsoEr} + SIP RM {eisEr})"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'ms' || base === 'en') return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Malaysia statutory payroll calculation engine (integer sen arithmetic, 1 RM = 100 sen).
+// Covers KWSP EPF (Third Schedule), PERKESO SOCSO (Act 4, RM 6,000 cap),
+// PERKESO EIS / SIP (Act 800, RM 6,000 cap), and LHDN PCB / MTD (YA 2025-2026).
+
+const LAW_META = Object.freeze({
+  region: 'MY',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2027-01-01',
+  authority: 'KWSP (EPF), PERKESO (SOCSO/EIS) & LHDN (HASiL)',
+  officialUrl: 'https://www.hasil.gov.my/'
+});
+
+const MAX_MONTHLY_SEN = 100_000_000; // RM 1,000,000.00/month
+const EPF_EMPLOYER_CLIFF_SEN = 500_000; // RM 5,000.00
+const EPF_SCHEDULE_CEILING_SEN = 2_000_000; // RM 20,000.00
+const SOCSO_EIS_CEILING_SEN = 600_000; // RM 6,000.00 (effective Oct 2024+)
+
+const EPF_RELIEF_ANNUAL_CAP_SEN = 400_000; // RM 4,000/yr
+const SOCSO_EIS_RELIEF_ANNUAL_CAP_SEN = 35_000; // RM 350/yr
+const INDIVIDUAL_RELIEF_SEN = 900_000; // RM 9,000/yr
+const SPOUSE_RELIEF_SEN = 400_000; // RM 4,000/yr
+const CHILD_RELIEF_SEN = 200_000; // RM 2,000/yr per child
+const REBATE_THRESHOLD_SEN = 3_500_000; // RM 35,000/yr chargeable income
+const INDIVIDUAL_REBATE_SEN = 40_000; // RM 400/yr
+const SPOUSE_REBATE_SEN = 40_000; // RM 400/yr (Cat 2)
+const PCB_MIN_SEN = 1_000; // RM 10.00/month minimum deduction
+
+// LHDN YA 2025-2026 Resident Individual Tax Brackets (in sen).
+// [upperSen, ratePct, baseTaxSen, bandFloorSen]
+const TAX_BRACKETS = Object.freeze([
+  Object.freeze({ minSen: 0, maxSen: 500_000, ratePct: 0, baseTaxSen: 0 }),
+  Object.freeze({ minSen: 500_000, maxSen: 2_000_000, ratePct: 1, baseTaxSen: 0 }),
+  Object.freeze({ minSen: 2_000_000, maxSen: 3_500_000, ratePct: 3, baseTaxSen: 15_000 }),
+  Object.freeze({ minSen: 3_500_000, maxSen: 5_000_000, ratePct: 6, baseTaxSen: 60_000 }),
+  Object.freeze({ minSen: 5_000_000, maxSen: 7_000_000, ratePct: 11, baseTaxSen: 150_000 }),
+  Object.freeze({ minSen: 7_000_000, maxSen: 10_000_000, ratePct: 19, baseTaxSen: 370_000 }),
+  Object.freeze({ minSen: 10_000_000, maxSen: 40_000_000, ratePct: 25, baseTaxSen: 940_000 }),
+  Object.freeze({ minSen: 40_000_000, maxSen: 60_000_000, ratePct: 26, baseTaxSen: 8_440_000 }),
+  Object.freeze({ minSen: 60_000_000, maxSen: 200_000_000, ratePct: 28, baseTaxSen: 13_640_000 }),
+  Object.freeze({ minSen: 200_000_000, maxSen: Infinity, ratePct: 30, baseTaxSen: 52_840_000 })
+]);
+
+const PROFILES = ['citizen_u60', 'citizen_60plus', 'foreign'];
+const PCB_CATEGORIES = ['cat1', 'cat2', 'cat3'];
+const RESIDENCIES = ['resident', 'nonresident'];
+
+function parseIsoDateUtc(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const ms = Date.UTC(year, month - 1, day);
+  const check = new Date(ms);
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    return null;
+  }
+  return ms;
+}
+
+function isLawReviewDue(meta = LAW_META, nowMs = Date.now()) {
+  const dueMs = parseIsoDateUtc(meta?.reviewDue);
+  if (dueMs === null) return false;
+  const d = new Date(nowMs);
+  const todayUtc = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return todayUtc >= dueMs;
+}
+
+function ringgitToSen(val, fallbackSen = 0) {
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return fallbackSen;
+    return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(val * 100)));
+  }
+  const cleaned = String(val ?? '').replace(/[,\sRMrm]/g, '').trim();
+  if (!cleaned) return fallbackSen;
+  const n = Number(cleaned);
+  if (!Number.isFinite(n)) return fallbackSen;
+  return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(n * 100)));
+}
+
+function clampSen(sen, fallback = 0) {
+  const n = Number(sen);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_MONTHLY_SEN, Math.max(0, Math.round(n)));
+}
+
+function normalizeConfig(input = {}) {
+  const dir = input.dir === 'netToGross' ? 'netToGross' : 'grossToNet';
+  const amountSen = clampSen(input.amountSen, 550_000);
+  const profile = PROFILES.includes(input.profile) ? input.profile : 'citizen_u60';
+  const pcbCategory = PCB_CATEGORIES.includes(input.pcbCategory) ? input.pcbCategory : 'cat1';
+  const childrenRaw = Number(input.children);
+  const children = Number.isFinite(childrenRaw) ? Math.min(10, Math.max(0, Math.round(childrenRaw))) : 0;
+  const residency = RESIDENCIES.includes(input.residency) ? input.residency : 'resident';
+  const tp1AnnualSen = clampSen(input.tp1AnnualSen, 0);
+  const zakatMonthlySen = clampSen(input.zakatMonthlySen, 0);
+  return { dir, amountSen, profile, pcbCategory, children, residency, tp1AnnualSen, zakatMonthlySen };
+}
+
+function calculateEpf(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 1_000) {
+    return { employeeSen: 0, employerSen: 0, employeeRatePct: 0, employerRatePct: 0, bracketUpperSen: 0 };
+  }
+
+  let employeeRatePct = 11;
+  let employerRatePct = wageSen <= EPF_EMPLOYER_CLIFF_SEN ? 13 : 12;
+
+  if (profile === 'citizen_60plus') {
+    employeeRatePct = 0;
+    employerRatePct = 4;
+  } else if (profile === 'foreign') {
+    employeeRatePct = 2;
+    employerRatePct = 2;
+  }
+
+  if (wageSen <= EPF_SCHEDULE_CEILING_SEN) {
+    const stepSen = wageSen <= EPF_EMPLOYER_CLIFF_SEN ? 2_000 : 10_000;
+    const bracketUpperSen = Math.ceil(wageSen / stepSen) * stepSen;
+    const bracketUpperRm = bracketUpperSen / 100;
+    const employeeRm = employeeRatePct > 0 ? Math.ceil((bracketUpperRm * employeeRatePct) / 100) : 0;
+    const employerRm = employerRatePct > 0 ? Math.ceil((bracketUpperRm * employerRatePct) / 100) : 0;
+    return {
+      employeeSen: employeeRm * 100,
+      employerSen: employerRm * 100,
+      employeeRatePct,
+      employerRatePct,
+      bracketUpperSen
+    };
+  }
+
+  // Above RM 20,000: calculated on exact wage, rounded up to the next Ringgit.
+  const employeeSen = employeeRatePct > 0 ? Math.ceil((wageSen * employeeRatePct) / 10_000) * 100 : 0;
+  const employerSen = employerRatePct > 0 ? Math.ceil((wageSen * employerRatePct) / 10_000) * 100 : 0;
+  return {
+    employeeSen,
+    employerSen,
+    employeeRatePct,
+    employerRatePct,
+    bracketUpperSen: wageSen
+  };
+}
+
+function roundToNearest5Sen(tenthSenNum, tenthSenDen) {
+  // Round (num / den) sen to nearest 5 sen using integer arithmetic.
+  // Result = Math.round((num / den) / 5) * 5
+  return Math.floor((tenthSenNum * 2 + tenthSenDen * 5) / (tenthSenDen * 10)) * 5;
+}
+
+function calculateSocso(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 0) return { employeeSen: 0, employerSen: 0, category: profile === 'citizen_u60' ? 1 : 2 };
+
+  const cat1 = profile === 'citizen_u60';
+  if (wageSen <= 3_000) {
+    return cat1 ? { employeeSen: 10, employerSen: 40, category: 1 } : { employeeSen: 0, employerSen: 30, category: 2 };
+  }
+  if (wageSen <= 5_000) {
+    return cat1 ? { employeeSen: 20, employerSen: 70, category: 1 } : { employeeSen: 0, employerSen: 50, category: 2 };
+  }
+  if (wageSen <= 7_000) {
+    return cat1 ? { employeeSen: 30, employerSen: 105, category: 1 } : { employeeSen: 0, employerSen: 75, category: 2 };
+  }
+  if (wageSen <= 10_000) {
+    return cat1 ? { employeeSen: 40, employerSen: 150, category: 1 } : { employeeSen: 0, employerSen: 110, category: 2 };
+  }
+
+  const cappedSen = Math.min(wageSen, SOCSO_EIS_CEILING_SEN);
+  const bracketIdx = Math.min(59, Math.ceil(cappedSen / 10_000) - 1);
+  const midpointRm = bracketIdx * 100 + 50;
+
+  if (cat1) {
+    const employeeSen = roundToNearest5Sen(midpointRm * 50, 100); // 0.50% -> RM 29.75 at 5950
+    const employerSen = roundToNearest5Sen(midpointRm * 175, 100); // 1.75% -> RM 104.15 at 5950
+    return { employeeSen, employerSen, category: 1 };
+  }
+  const employerSen = roundToNearest5Sen(midpointRm * 125, 100); // 1.25% -> RM 74.40 at 5950
+  return { employeeSen: 0, employerSen, category: 2 };
+}
+
+function calculateEis(grossSen, profile = 'citizen_u60') {
+  const wageSen = clampSen(grossSen, 0);
+  if (profile !== 'citizen_u60' || wageSen <= 0) {
+    return { employeeSen: 0, employerSen: 0, applicable: false };
+  }
+  if (wageSen <= 3_000) return { employeeSen: 5, employerSen: 5, applicable: true };
+  if (wageSen <= 7_000) return { employeeSen: 10, employerSen: 10, applicable: true };
+  if (wageSen <= 10_000) return { employeeSen: 20, employerSen: 20, applicable: true };
+
+  const cappedSen = Math.min(wageSen, SOCSO_EIS_CEILING_SEN);
+  const bracketIdx = Math.min(59, Math.ceil(cappedSen / 10_000) - 1);
+  const midpointRm = bracketIdx * 100 + 50;
+  const shareSen = Math.round(midpointRm * 20 / 100); // 0.2% of midpoint RM in sen (exact 10-sen multiple)
+  return { employeeSen: shareSen, employerSen: shareSen, applicable: true };
+}
+
+function calculateResidentAnnualTaxSen(chargeableSen, pcbCategory = 'cat1') {
+  const p = Math.max(0, Math.round(chargeableSen));
+  let grossTaxSen = 0;
+  let marginalRatePct = 0;
+
+  for (const band of TAX_BRACKETS) {
+    if (p <= band.maxSen) {
+      grossTaxSen = band.baseTaxSen + Math.round(((p - band.minSen) * band.ratePct) / 100);
+      marginalRatePct = band.ratePct;
+      break;
+    }
+  }
+
+  let rebateSen = 0;
+  if (p <= REBATE_THRESHOLD_SEN) {
+    rebateSen = pcbCategory === 'cat2' ? INDIVIDUAL_REBATE_SEN + SPOUSE_REBATE_SEN : INDIVIDUAL_REBATE_SEN;
+  }
+
+  const netAnnualTaxSen = Math.max(0, grossTaxSen - rebateSen);
+  return { grossTaxSen, rebateSen, netAnnualTaxSen, marginalRatePct };
+}
+
+function calculatePcb(grossSen, epfEmployeeSen, socsoEisEmployeeSen, cfg) {
+  const wageSen = clampSen(grossSen, 0);
+  if (wageSen <= 0) {
+    return {
+      monthlyPcbSen: 0,
+      annualGrossSen: 0,
+      annualReliefsSen: 0,
+      chargeableIncomeSen: 0,
+      annualTaxSen: 0,
+      marginalRatePct: 0,
+      effectiveTaxRatePct: 0
+    };
+  }
+
+  if (cfg.residency === 'nonresident') {
+    const monthlyPcbSen = roundToNearest5Sen(wageSen * 30, 100);
+    return {
+      monthlyPcbSen,
+      annualGrossSen: wageSen * 12,
+      annualReliefsSen: 0,
+      chargeableIncomeSen: wageSen * 12,
+      annualTaxSen: monthlyPcbSen * 12,
+      marginalRatePct: 30,
+      effectiveTaxRatePct: 30
+    };
+  }
+
+  const annualGrossSen = wageSen * 12;
+  const annualEpfReliefSen = Math.min(epfEmployeeSen * 12, EPF_RELIEF_ANNUAL_CAP_SEN);
+  const annualSocsoEisReliefSen = Math.min(socsoEisEmployeeSen * 12, SOCSO_EIS_RELIEF_ANNUAL_CAP_SEN);
+  const spouseReliefSen = cfg.pcbCategory === 'cat2' ? SPOUSE_RELIEF_SEN : 0;
+  const childReliefSen = cfg.children * CHILD_RELIEF_SEN;
+  const annualReliefsSen =
+    INDIVIDUAL_RELIEF_SEN +
+    spouseReliefSen +
+    childReliefSen +
+    annualEpfReliefSen +
+    annualSocsoEisReliefSen +
+    cfg.tp1AnnualSen;
+
+  const chargeableIncomeSen = Math.max(0, annualGrossSen - annualReliefsSen);
+  const tax = calculateResidentAnnualTaxSen(chargeableIncomeSen, cfg.pcbCategory);
+
+  const rawMonthlyBeforeZakat = Math.round(tax.netAnnualTaxSen / 12);
+  const afterZakatSen = Math.max(0, rawMonthlyBeforeZakat - cfg.zakatMonthlySen);
+  const monthlyPcbSen = afterZakatSen < PCB_MIN_SEN ? 0 : roundToNearest5Sen(afterZakatSen, 1);
+
+  return {
+    monthlyPcbSen,
+    annualGrossSen,
+    annualReliefsSen,
+    chargeableIncomeSen,
+    annualTaxSen: tax.netAnnualTaxSen,
+    marginalRatePct: tax.marginalRatePct,
+    effectiveTaxRatePct: annualGrossSen > 0 ? +((monthlyPcbSen * 12 * 100) / annualGrossSen).toFixed(2) : 0
+  };
+}
+
+function calculateGrossToNet(grossSen, cfg) {
+  const gross = clampSen(grossSen, 0);
+  const epf = calculateEpf(gross, cfg.profile);
+  const socso = calculateSocso(gross, cfg.profile);
+  const eis = calculateEis(gross, cfg.profile);
+  const pcb = calculatePcb(gross, epf.employeeSen, socso.employeeSen + eis.employeeSen, cfg);
+
+  const totalEeStatutorySen = epf.employeeSen + socso.employeeSen + eis.employeeSen;
+  const totalEeDeductionSen = totalEeStatutorySen + pcb.monthlyPcbSen;
+  const netSen = gross - totalEeDeductionSen;
+
+  const totalErContribSen = epf.employerSen + socso.employerSen + eis.employerSen;
+  const employerCostSen = gross + totalErContribSen;
+
+  return {
+    grossSen: gross,
+    netSen,
+    epf,
+    socso,
+    eis,
+    pcb,
+    totalEeStatutorySen,
+    totalEeDeductionSen,
+    totalErContribSen,
+    employerCostSen,
+    takeHomePct: gross > 0 ? +((netSen * 100) / gross).toFixed(1) : 0
+  };
+}
+
+function solveGrossForTargetNet(targetNetSen, cfg) {
+  const target = clampSen(targetNetSen, 0);
+  if (target === 0) return calculateGrossToNet(0, cfg);
+
+  let lo = target;
+  let hi = Math.min(MAX_MONTHLY_SEN, target * 2 + 500_000);
+  while (hi < MAX_MONTHLY_SEN && calculateGrossToNet(hi, cfg).netSen < target) {
+    hi = Math.min(MAX_MONTHLY_SEN, hi * 2);
+  }
+
+  let best = calculateGrossToNet(hi, cfg);
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const res = calculateGrossToNet(mid, cfg);
+    if (res.netSen >= target) {
+      best = res;
+      hi = mid - 1;
+    } else {
+      lo = mid + 1;
+    }
+  }
+  return best;
+}
+
+function evaluatePayroll(input) {
+  const cfg = normalizeConfig(input);
+  const result = cfg.dir === 'netToGross'
+    ? solveGrossForTargetNet(cfg.amountSen, cfg)
+    : calculateGrossToNet(cfg.amountSen, cfg);
+  return { config: cfg, ...result };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    MAX_MONTHLY_SEN,
+    EPF_EMPLOYER_CLIFF_SEN,
+    EPF_SCHEDULE_CEILING_SEN,
+    SOCSO_EIS_CEILING_SEN,
+    TAX_BRACKETS,
+    parseIsoDateUtc,
+    isLawReviewDue,
+    ringgitToSen,
+    clampSen,
+    normalizeConfig,
+    calculateEpf,
+    calculateSocso,
+    calculateEis,
+    calculatePcb,
+    calculateGrossToNet,
+    solveGrossForTargetNet,
+    evaluatePayroll
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'my-epf-pcb.language';
+const stateKey = 'my-epf-pcb.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const DEFAULT_STATE = Object.freeze({
+  dir: 'grossToNet',
+  amountSen: 550_000,
+  profile: 'citizen_u60',
+  pcbCategory: 'cat1',
+  children: 0,
+  residency: 'resident',
+  tp1AnnualSen: 0,
+  zakatMonthlySen: 0
+});
+
+let state = loadState();
+let undoSnapshot = null;
+let toastTimer = 0;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? (options.canUndo ? 4000 : 2000);
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:my-epf-pcb:v001:' + stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:my-epf-pcb:v001:' + stateKey, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or private mode restrictions cleanly.
+  }
+}
+
+function formatNum(sen) {
+  const neg = sen < 0;
+  const abs = Math.abs(Math.round(sen));
+  const rm = Math.floor(abs / 100);
+  const cents = String(abs % 100).padStart(2, '0');
+  const formatted = rm.toLocaleString('en-US') + '.' + cents;
+  return neg ? '−' + formatted : formatted;
+}
+
+function formatRm(sen) {
+  if (sen < 0) return '−RM ' + formatNum(Math.abs(sen));
+  return 'RM ' + formatNum(sen);
+}
+
+function formatInputVal(sen) {
+  if (sen === 0) return '0';
+  return sen % 100 === 0 ? String(sen / 100) : (sen / 100).toFixed(2);
+}
+
+function fmt(tpl, vars) {
+  return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:my-epf-pcb:v001:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'my-epf-pcb', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+function syncInputsFromState() {
+  el('salaryInput').value = formatInputVal(state.amountSen);
+  el('profileSelect').value = state.profile;
+  el('pcbCatSelect').value = state.pcbCategory;
+  el('childrenInput').value = String(state.children);
+  el('tp1Input').value = formatInputVal(state.tp1AnnualSen);
+  el('zakatInput').value = formatInputVal(state.zakatMonthlySen);
+  el('residencySelect').value = state.residency;
+}
+
+function render() {
+  const code = currentLang();
+  const t = messages[code];
+  const res = evaluatePayroll(state);
+  const isReverse = state.dir === 'netToGross';
+
+  const reviewBanner = el('lawReviewBanner');
+  if (reviewBanner) reviewBanner.hidden = !isLawReviewDue(LAW_META);
+
+  el('dirGrossBtn').setAttribute('aria-pressed', String(!isReverse));
+  el('dirNetBtn').setAttribute('aria-pressed', String(isReverse));
+  el('salaryLabel').textContent = isReverse ? t.salaryTargetLabel : t.salaryGrossLabel;
+
+  el('heroLabel').textContent = isReverse ? t.heroGrossLabel : t.heroNetLabel;
+  el('heroOutput').textContent = isReverse ? formatRm(res.grossSen) : formatRm(res.netSen);
+  el('takeHomePill').textContent = fmt(t.takeHomePill, { pct: res.takeHomePct.toFixed(1) });
+  const mobileSum = el('mobileSummaryText');
+  if (mobileSum) {
+    mobileSum.textContent = fmt(isReverse ? t.mobileStripGross : t.mobileStripNet, {
+      val: isReverse ? formatRm(res.grossSen) : formatRm(res.netSen),
+      pct: res.takeHomePct.toFixed(1)
+    });
+  }
+
+  el('heroSub').textContent = isReverse
+    ? fmt(t.heroTargetSub, { target: formatRm(state.amountSen), actual: formatRm(res.netSen) })
+    : fmt(t.heroEmployerSub, { cost: formatRm(res.employerCostSen), ded: formatRm(res.totalEeDeductionSen) });
+
+  const g = res.grossSen || 1;
+  const pctNet = res.grossSen > 0 ? Math.max(0, (res.netSen / g) * 100) : 100;
+  const pctEpf = res.grossSen > 0 ? (res.epf.employeeSen / g) * 100 : 0;
+  const pctSocso = res.grossSen > 0 ? ((res.socso.employeeSen + res.eis.employeeSen) / g) * 100 : 0;
+  const pctPcb = res.grossSen > 0 ? (res.pcb.monthlyPcbSen / g) * 100 : 0;
+  el('barNet').style.width = pctNet.toFixed(2) + '%';
+  el('barEpf').style.width = pctEpf.toFixed(2) + '%';
+  el('barSocso').style.width = pctSocso.toFixed(2) + '%';
+  el('barPcb').style.width = pctPcb.toFixed(2) + '%';
+
+  el('valGross').textContent = formatNum(res.grossSen);
+  el('rateEpfEe').textContent = state.profile === 'citizen_u60'
+    ? fmt(t.rateEpfCliff, { pct: res.epf.employeeRatePct })
+    : fmt(t.rateEpfFlat, { pct: res.epf.employeeRatePct });
+  el('valEpfEe').textContent = formatNum(-res.epf.employeeSen);
+
+  el('rateSocsoEe').textContent = res.socso.category === 1 ? t.rateSocsoCat1 : t.rateSocsoCat2;
+  el('valSocsoEe').textContent = formatNum(-res.socso.employeeSen);
+
+  el('rateEisEe').textContent = res.eis.applicable ? t.rateEisOn : t.rateEisOff;
+  el('valEisEe').textContent = formatNum(-res.eis.employeeSen);
+
+  el('ratePcb').textContent = state.residency === 'nonresident' ? t.ratePcbNonRes : t.ratePcbRes;
+  el('valPcb').textContent = formatNum(-res.pcb.monthlyPcbSen);
+
+  el('rateNet').textContent = res.takeHomePct.toFixed(1) + '%';
+  el('valNet').textContent = formatNum(res.netSen);
+
+  el('rateEpfEr').textContent = fmt(t.rateEpfFlat, { pct: res.epf.employerRatePct });
+  el('valEpfEr').textContent = formatNum(res.epf.employerSen);
+  el('rateSocsoEr').textContent = res.socso.category === 1 ? t.rateSocsoCat1 : t.rateSocsoCat2;
+  el('valSocsoEr').textContent = formatNum(res.socso.employerSen);
+  el('rateEisEr').textContent = res.eis.applicable ? t.rateEisOn : t.rateEisOff;
+  el('valEisEr').textContent = formatNum(res.eis.employerSen);
+  el('valEmployerCost').textContent = formatNum(res.employerCostSen);
+
+  el('valAnnualGross').textContent = formatNum(res.pcb.annualGrossSen);
+  el('valAnnualReliefs').textContent = formatNum(res.pcb.annualReliefsSen);
+  el('valChargeable').textContent = formatNum(res.pcb.chargeableIncomeSen);
+  el('valMarginal').textContent = res.pcb.marginalRatePct + '% / ' + res.pcb.effectiveTaxRatePct.toFixed(2) + '%';
+}
+
+function setActiveTab(tabName) {
+  const inputActive = tabName === 'input';
+  el('tabInput').setAttribute('aria-selected', String(inputActive));
+  el('tabPayslip').setAttribute('aria-selected', String(!inputActive));
+  el('panelInput').classList.toggle('is-active', inputActive);
+  el('panelPayslip').classList.toggle('is-active', !inputActive);
+}
+
+el('tabInput').onclick = () => setActiveTab('input');
+el('tabPayslip').onclick = () => setActiveTab('payslip');
+const mobileSummaryBar = el('mobileSummaryBar');
+if (mobileSummaryBar) mobileSummaryBar.onclick = () => setActiveTab('payslip');
+
+el('dirGrossBtn').onclick = () => {
+  state.dir = 'grossToNet';
+  saveState();
+  render();
+};
+
+el('dirNetBtn').onclick = () => {
+  state.dir = 'netToGross';
+  saveState();
+  render();
+};
+
+el('salaryInput').oninput = e => {
+  state.amountSen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+for (const btn of document.querySelectorAll('.preset-btn')) {
+  btn.onclick = () => {
+    const rm = Number(btn.dataset.preset);
+    state.amountSen = ringgitToSen(rm, 0);
+    el('salaryInput').value = String(rm);
+    saveState();
+    render();
+  };
+}
+
+el('profileSelect').onchange = e => {
+  state.profile = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('pcbCatSelect').onchange = e => {
+  state.pcbCategory = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('childrenInput').oninput = e => {
+  state.children = Number(e.target.value) || 0;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('tp1Input').oninput = e => {
+  state.tp1AnnualSen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+el('zakatInput').oninput = e => {
+  state.zakatMonthlySen = ringgitToSen(e.target.value, 0);
+  saveState();
+  render();
+};
+
+el('residencySelect').onchange = e => {
+  state.residency = e.target.value;
+  state = normalizeConfig(state);
+  saveState();
+  render();
+};
+
+el('sampleBtn').onclick = () => {
+  undoSnapshot = { ...state };
+  state = normalizeConfig(DEFAULT_STATE);
+  syncInputsFromState();
+  saveState();
+  render();
+  showToast(messages[currentLang()].sampleLoaded, { canUndo: true });
+};
+
+el('resetBtn').onclick = () => {
+  undoSnapshot = { ...state };
+  state = normalizeConfig({ ...DEFAULT_STATE, amountSen: 0 });
+  syncInputsFromState();
+  saveState();
+  render();
+  showToast(messages[currentLang()].resetDone, { canUndo: true });
+};
+
+if (undoBtn) {
+  undoBtn.onclick = () => {
+    if (!undoSnapshot) return;
+    state = normalizeConfig(undoSnapshot);
+    undoSnapshot = null;
+    syncInputsFromState();
+    saveState();
+    render();
+    toast.classList.remove('show');
+    undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  };
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+el('copyBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const res = evaluatePayroll(state);
+  const summary = fmt(t.summaryTemplate, {
+    gross: formatNum(res.grossSen),
+    epfEe: formatNum(res.epf.employeeSen),
+    socsoEe: formatNum(res.socso.employeeSen),
+    eisEe: formatNum(res.eis.employeeSen),
+    pcb: formatNum(res.pcb.monthlyPcbSen),
+    net: formatNum(res.netSen),
+    pct: res.takeHomePct.toFixed(1),
+    cost: formatNum(res.employerCostSen),
+    epfEr: formatNum(res.epf.employerSen),
+    socsoEr: formatNum(res.socso.employerSen),
+    eisEr: formatNum(res.eis.employerSen)
+  });
+  const ok = await copyText(summary);
+  showToast(ok ? t.copied : t.copyFallback);
+};
+
+el('printBtn').onclick = () => {
+  window.print();
+};
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:my-epf-pcb:v001:' + storageKey, choice);
+    else localStorage.removeItem('archive:my-epf-pcb:v001:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+const shareBtn = el('share');
+if (shareBtn) {
+  shareBtn.onclick = async () => {
+    const t = messages[currentLang()];
+    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const title = document.title;
+    const summary = url ? `${title} — ${url}` : title;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(url ? { title, text: title, url } : { title, text: title });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyText(summary);
+    showToast(ok ? t.shareCopied : t.shareFailed);
+  };
+}
+
+syncInputsFromState();
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'my-epf-pcb-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>

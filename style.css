@@ -719,3 +719,11 @@ footer a, summary { color: var(--accent); }
     scroll-behavior: auto !important;
   }
 }
+
+body.amount-blocked :is(#mobileSummaryBar,#panelPayslip) { display: none !important }
+.amount-error { font-size: .9rem; line-height: 1.45; background: #fff1d5; color: #733607; padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere }
+@media print { [hidden] { display: none !important; } }
+#salaryInput[aria-invalid="true"] { outline: 2px solid #a43c1a }
+input[aria-invalid="true"] { outline: 2px solid #a43c1a }
+#advancedBox > summary::after { content: " ▾" }
+#advancedBox[open] > summary::after { content: " ▴" }
